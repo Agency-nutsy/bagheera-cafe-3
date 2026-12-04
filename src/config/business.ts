@@ -7,9 +7,9 @@ export const BUSINESS_CONFIG = {
   tagline: "Step Into The Wild Side of Luxury",
   description: "North Delhi's premier jungle-themed restaurant and lounge on Hudson Lane, GTB Nagar. Signature cocktails, multicuisine menu, live DJ.",
   contact: {
-    phone: "09910192252",
-    phoneDisplay: "+91-09910192252",
-    whatsapp: "https://wa.me/919910192252",
+    phone: "+918287390224",
+    phoneDisplay: "+91-8287390224",
+    whatsapp: "https://wa.me/918287390224",
     email: "info@bagheeracafeandlounge.in", // Placeholder, update if client provides one
   },
   address: {

@@ -1,0 +1,13 @@
+# Exclude generated code dump and static media assets from the knowledge graph
+all_code.txt
+public/
+src/assets/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.svg
+*.ico
+*.mp4
+*.mp3

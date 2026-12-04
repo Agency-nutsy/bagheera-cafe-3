@@ -141,7 +141,7 @@ export default function HomePageClient() {
               <Link href="/menu" className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#F3D06B] px-6 py-3 md:px-8 md:py-4 font-bold text-black text-sm md:text-base hover:bg-[#FDF5E6] transition-all shadow-[0_0_20px_rgba(243,208,107,0.3)]">
                 Explore Menu <ArrowRight size={18} />
               </Link>
-              <a href={`tel:+91${BUSINESS_CONFIG.contact.phone}`} className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#FDF5E6]/30 px-6 py-3 md:px-8 md:py-4 font-bold text-[#FDF5E6] text-sm md:text-base hover:bg-[#FDF5E6]/10 transition-all shadow-xl">
+              <a href={`tel:${BUSINESS_CONFIG.contact.phone}`} className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#FDF5E6]/30 px-6 py-3 md:px-8 md:py-4 font-bold text-[#FDF5E6] text-sm md:text-base hover:bg-[#FDF5E6]/10 transition-all shadow-xl">
                 <Phone size={18} /> Call Now
               </a>
             </motion.div>
@@ -322,7 +322,7 @@ export default function HomePageClient() {
           <h2 className="text-2xl md:text-5xl font-display font-bold text-[#FDF5E6] mb-4 md:mb-6 uppercase tracking-tight px-4">Hungry for the Wild?</h2>
           <p className="text-[#FDF5E6]/60 mb-8 md:mb-10 text-sm md:text-base max-w-lg mx-auto leading-relaxed px-4">Visit us in Hudson Lane or book your table now for an unforgettable experience.</p>
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center px-6">
-            <a href={`tel:+91${BUSINESS_CONFIG.contact.phone}`} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F3D06B] text-black px-8 py-4 md:px-10 md:py-5 font-bold text-sm md:text-base hover:scale-105 transition-transform shadow-[0_0_20px_rgba(243,208,107,0.2)]">Call for Reservations</a>
+            <a href={`tel:${BUSINESS_CONFIG.contact.phone}`} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F3D06B] text-black px-8 py-4 md:px-10 md:py-5 font-bold text-sm md:text-base hover:scale-105 transition-transform shadow-[0_0_20px_rgba(243,208,107,0.2)]">Call for Reservations</a>
             <Link href="/menu" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#FDF5E6]/20 text-[#FDF5E6] px-8 py-4 md:px-10 md:py-5 font-bold text-sm md:text-base hover:bg-[#FDF5E6]/5 transition-colors">Explore The Menu</Link>
           </div>
         </ScrollReveal>

@@ -112,7 +112,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "callout",
         calloutTitle: "Party Booking Checklist",
         calloutType: "tip",
-        text: "Planning for 8 or more guests? Book your VIP booth at least 48 hours in advance by calling our reservation desk (+91-09910192252). Ask our events team about custom pre-fixe appetizer packages and cake-holding services to make your night completely hassle-free.",
+        text: "Planning for 8 or more guests? Book your VIP booth at least 48 hours in advance by calling our reservation desk (+91-8287390224). Ask our events team about custom pre-fixe appetizer packages and cake-holding services to make your night completely hassle-free.",
       },
       {
         type: "heading2",
@@ -523,7 +523,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "callout",
         calloutTitle: "Weekend Table Reservation Tip",
         calloutType: "tip",
-        text: "Due to North Delhi nightlife demand, tables on Friday and Saturday nights between 8:30 PM and 11:30 PM book out hours in advance. We strongly recommend calling our reservation desk (+91-09910192252) at least 24 hours ahead to secure prime booth seating.",
+        text: "Due to North Delhi nightlife demand, tables on Friday and Saturday nights between 8:30 PM and 11:30 PM book out hours in advance. We strongly recommend calling our reservation desk (+91-8287390224) at least 24 hours ahead to secure prime booth seating.",
       },
     ],
     seo: {
