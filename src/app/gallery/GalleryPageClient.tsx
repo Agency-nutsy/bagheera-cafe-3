@@ -1,83 +1,96 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ScrollReveal from "@/components/ScrollReveal";
 import Image from "next/image";
 
 import grassImg from "@/assets/grass.png";
-import tikkaImg from "@/assets/peri peri.jpg";
-import nachosImg from "@/assets/nachos.jpg";
-import biryaniImg from "@/assets/biryani.jpg";
-import drinkImg from "@/assets/sangriya.jpg";
-import gallery1 from "@/assets/vibe 2.webp";
-import gallery2 from "@/assets/platter.jpg";
-import gallery3 from "@/assets/forest.webp";
-import gallery4 from "@/assets/dj.webp";
-import gallery5 from "@/assets/pasta.jpg";
-import gallery6 from "@/assets/tropical.jpg";
-import momosImg from "@/assets/tandoori-momos.png";
-import alfredoPastaImg from "@/assets/alfredo-pasta.jpg";
-import blackCurrantImg from "@/assets/black-currant-smoothie.png";
-import mangoSmoothieImg from "@/assets/mango-smoothie.png";
+import vibe1Img from "@/assets/vibe 1.webp";
+import vibe2Img from "@/assets/vibe 2.webp";
+import vibe3Img from "@/assets/vibe 3.webp";
+import forestImg from "@/assets/forest.webp";
+import djImg from "@/assets/dj.webp";
 import ambianceImg from "@/assets/bagheera-ambiance.jpg";
-import sandwichImg from "@/assets/chicken-sandwich.jpg";
-import paneerPizzaImg from "@/assets/paneer-tikka-pizza.jpg";
-import blueLemonadeImg from "@/assets/blue-lemonade.png";
-import kitkatShakeImg from "@/assets/kitkat-shake.jpg";
-import pinkLadyImg from "@/assets/pink-lady-cocktail.png";
 import blueLoungeImg from "@/assets/bagheera-blue-lounge.jpg";
-import pinaColadaImg from "@/assets/pina-colada.jpg";
-import virginMaryImg from "@/assets/virgin-mary.png";
-import strawberrySmoothieImg from "@/assets/strawberry-smoothie.png";
-import mixedPunchImg from "@/assets/mixed-punch-mocktail.png";
 import vibeLoungeSeatingImg from "@/assets/vibe-lounge-seating.jpg";
 import vibeNeonBarImg from "@/assets/vibe-neon-bar.jpg";
 import vibeDjConsoleImg from "@/assets/vibe-dj-console.jpg";
 
 import type { StaticImageData } from "next/image";
 
-const images: { src: StaticImageData; alt: string; cat: string }[] = [
-  { src: vibeLoungeSeatingImg, alt: "Luminescent Lounge & Seating", cat: "Vibe" },
-  { src: tikkaImg, alt: "Peri Peri Chicken Tikka", cat: "Food" },
-  { src: momosImg, alt: "Tandoori Momos", cat: "Food" },
-  { src: ambianceImg, alt: "Bagheera Cafe Ambiance", cat: "Vibe" },
-  { src: vibeNeonBarImg, alt: "Signature Neon Bar Counter", cat: "Vibe" },
-  { src: blackCurrantImg, alt: "Black Currant Smoothie", cat: "Drinks" },
-  { src: gallery1, alt: "Jungle Luxe Lounge", cat: "Vibe" },
-  { src: alfredoPastaImg, alt: "Alfredo Pasta", cat: "Food" },
-  { src: blueLemonadeImg, alt: "Blue Lemonade", cat: "Drinks" },
-  { src: blueLoungeImg, alt: "Bagheera Neon Blue Lounge", cat: "Vibe" },
-  { src: vibeDjConsoleImg, alt: "Electric Live DJ Stage", cat: "Vibe" },
-  { src: paneerPizzaImg, alt: "Paneer Tikka Pizza", cat: "Food" },
-  { src: pinaColadaImg, alt: "Pina Colada Cocktail", cat: "Drinks" },
-  { src: biryaniImg, alt: "Yakhni Biryani", cat: "Food" },
-  { src: kitkatShakeImg, alt: "Kitkat Shake", cat: "Drinks" },
-  { src: virginMaryImg, alt: "Virgin Mary Mocktail", cat: "Drinks" },
-  { src: mangoSmoothieImg, alt: "Mango Smoothie", cat: "Drinks" },
-  { src: sandwichImg, alt: "Grilled Chicken Sandwich", cat: "Food" },
-  { src: strawberrySmoothieImg, alt: "Strawberry Smoothie", cat: "Drinks" },
-  { src: pinkLadyImg, alt: "Pink Lady Cocktail", cat: "Drinks" },
-  { src: gallery2, alt: "Signature Platters", cat: "Food" },
-  { src: mixedPunchImg, alt: "Mixed Punch Soda Mocktail", cat: "Drinks" },
-  { src: drinkImg, alt: "Bagheera Sangriya", cat: "Drinks" },
-  { src: gallery3, alt: "Forest Inspired Decor", cat: "Vibe" },
-  { src: gallery4, alt: "Live DJ Sessions", cat: "Vibe" },
-  { src: gallery6, alt: "Tropical Mocktails", cat: "Drinks" },
-  { src: gallery5, alt: "Aglio E Olio Pasta", cat: "Food" },
-  { src: nachosImg, alt: "Cheesy Chicken Nachos", cat: "Food" },
+type GalleryItem = { src: StaticImageData; alt: string };
+
+const topTierImages: GalleryItem[] = [
+  { src: vibeLoungeSeatingImg, alt: "Luminescent Lounge & Seating" },
+  { src: vibe1Img, alt: "Terrace Lounge & Bar" },
+  { src: vibeNeonBarImg, alt: "Signature Neon Bar Counter" },
+  { src: djImg, alt: "Live DJ Nights" },
+  { src: vibeDjConsoleImg, alt: "Electric Live DJ Stage" },
 ];
 
-const filters = ["All", "Food", "Vibe", "Drinks"];
+const middleTierImages: GalleryItem[] = [
+  { src: ambianceImg, alt: "Bagheera VIP Lounge" },
+  { src: blueLoungeImg, alt: "Bagheera Neon Blue Lounge" },
+  { src: forestImg, alt: "Foliage & Canopy Seating" },
+];
+
+const bottomTierImages: GalleryItem[] = [
+  { src: vibe3Img, alt: "Outdoor Patio Seating" },
+  { src: vibe2Img, alt: "Emerald Booth Seating" },
+];
+
+function shuffle<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function distributeToColumns(items: GalleryItem[], numCols: number): GalleryItem[][] {
+  const cols: GalleryItem[][] = Array.from({ length: numCols }, () => []);
+  const heights = Array(numCols).fill(0);
+
+  for (const item of items) {
+    let shortest = 0;
+    for (let c = 1; c < numCols; c++) {
+      if (heights[c] < heights[shortest]) {
+        shortest = c;
+      }
+    }
+    cols[shortest].push(item);
+    const aspect = item.src.height && item.src.width ? item.src.height / item.src.width : 0.75;
+    heights[shortest] += aspect;
+  }
+
+  return cols;
+}
+
+const initialImages: GalleryItem[] = [
+  ...topTierImages,
+  ...middleTierImages,
+  ...bottomTierImages,
+];
 
 export default function GalleryPageClient() {
-  const [filter, setFilter] = useState("All");
-  const [selected, setSelected] = useState<(typeof images)[number] | null>(null);
+  const [orderedImages, setOrderedImages] = useState<GalleryItem[]>(initialImages);
+  const [selected, setSelected] = useState<GalleryItem | null>(null);
 
-  const filtered = filter === "All" ? images : images.filter((img) => img.cat === filter);
+  useEffect(() => {
+    setOrderedImages([
+      ...shuffle(topTierImages),
+      ...shuffle(middleTierImages),
+      ...shuffle(bottomTierImages),
+    ]);
+  }, []);
+
+  const desktopCols = distributeToColumns(orderedImages, 3);
+  const mobileCols = distributeToColumns(orderedImages, 2);
 
   return (
-    <div className="relative pt-20 md:pt-28 pb-12 md:pb-20 bg-[#0A0F0D] text-[#FDF5E6] min-h-screen">
+    <div className="relative pt-20 md:pt-24 pb-12 md:pb-20 bg-[#0A0F0D] text-[#FDF5E6] min-h-screen">
 
       <div
         className="fixed inset-0 z-0 pointer-events-none opacity-[0.15]"
@@ -91,61 +104,66 @@ export default function GalleryPageClient() {
 
       <div className="container relative z-10">
         <ScrollReveal>
-          <div className="text-center mb-12">
+          <div className="text-center mb-6 md:mb-8">
             <span className="text-[#F3D06B] text-sm font-semibold tracking-widest uppercase">Visuals</span>
-            <h1 className="text-3xl md:text-5xl font-display font-bold mt-2 text-[#FDF5E6]">Inside The Jungle</h1>
-            <p className="text-[#FDF5E6]/60 mt-3">Exquisite flavors, untamed vibes, and unforgettable nights.</p>
-            <div className="section-divider max-w-xs mx-auto mt-6 bg-[#F3D06B]/20 h-[1px]" />
+            <h1 className="text-3xl md:text-5xl font-display font-bold mt-1 text-[#FDF5E6]">Inside The Jungle</h1>
+            <p className="text-[#FDF5E6]/60 mt-2 text-sm md:text-base">Exquisite flavors, untamed vibes, and unforgettable nights.</p>
+            <div className="section-divider max-w-xs mx-auto mt-4 bg-[#F3D06B]/20 h-[1px]" />
           </div>
         </ScrollReveal>
 
-        {/* Filters */}
-        <ScrollReveal>
-          <div className="flex flex-wrap justify-center gap-2 mb-8 md:mb-10">
-            {filters.map((f) => (
-              <button
-                key={f}
-                onClick={() => setFilter(f)}
-                className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                  filter === f
-                    ? "bg-[#F3D06B] text-black shadow-[0_0_15px_rgba(243,208,107,0.3)]"
-                    : "bg-[#0D1C15] text-[#FDF5E6]/60 hover:text-[#FDF5E6] border border-[#FDF5E6]/10 hover:border-[#F3D06B]/50"
-                }`}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
-        </ScrollReveal>
-
-        {/* Grid */}
-        <motion.div layout className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-6">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((img, i) => (
-              <motion.div
-                key={img.alt}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3, delay: i * 0.03 }}
-                className="overflow-hidden rounded-xl md:rounded-tl-[3rem] md:rounded-br-[3rem] md:rounded-tr-lg md:rounded-bl-lg group aspect-square cursor-pointer relative bg-[#0D1C15] border border-[#F3D06B]/20"
-                onClick={() => setSelected(img)}
-              >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
-                  sizes="(max-width: 768px) 50vw, 33vw"
-                />
-                <div className="absolute inset-0 bg-[#0A0F0D]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 md:p-4">
-                  <p className="text-[#FDF5E6] text-xs md:text-sm font-bold tracking-wide uppercase">{img.alt}</p>
+        {/* Mobile 2-column gapless masonry */}
+        <div className="grid grid-cols-2 gap-2.5 md:hidden items-start">
+          {mobileCols.map((col, colIdx) => (
+            <div key={colIdx} className="flex flex-col gap-2.5">
+              {col.map((img) => (
+                <div
+                  key={img.alt}
+                  className="overflow-hidden rounded-xl group cursor-pointer relative bg-[#0D1C15] border border-[#F3D06B]/20"
+                  onClick={() => setSelected(img)}
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    className="w-full h-auto block group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                    sizes="50vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F0D]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
+                    <p className="text-[#FDF5E6] text-xs font-bold tracking-wide uppercase">{img.alt}</p>
+                  </div>
                 </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop 3-column gapless masonry */}
+        <div className="hidden md:grid md:grid-cols-3 gap-3 max-w-6xl mx-auto items-start">
+          {desktopCols.map((col, colIdx) => (
+            <div key={colIdx} className="flex flex-col gap-3">
+              {col.map((img, i) => (
+                <motion.div
+                  key={img.alt}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: Math.min((colIdx + i * 3) * 0.03, 0.25) }}
+                  className="overflow-hidden rounded-2xl group cursor-pointer relative bg-[#0D1C15] border border-[#F3D06B]/20"
+                  onClick={() => setSelected(img)}
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    className="w-full h-auto block group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                    sizes="33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F0D]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <p className="text-[#FDF5E6] text-sm font-bold tracking-wide uppercase">{img.alt}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          ))}
+        </div>
 
         {/* Lightbox */}
         <AnimatePresence>
