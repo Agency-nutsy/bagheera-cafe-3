@@ -1,11 +1,9 @@
 "use client";
 
-import { useState, useCallback, createContext, useContext, useEffect } from "react";
+import { useState, useCallback, createContext, useContext, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import LoadingScreen from "@/components/LoadingScreen";
-
-const DIRECT_SEEN_KEY = "bagheera_loader_seen_once";
 
 const LoadingContext = createContext({ isLoaded: false });
 
@@ -13,47 +11,35 @@ export const useAppLoaded = () => useContext(LoadingContext);
 
 const AppShell = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
-  // Always start true so SSR HTML matches initial client hydration (zero mismatch)
-  const [loading, setLoading] = useState(true);
+  const isHome = pathname === "/";
+
+  // Loading screen ONLY ever runs on the homepage ("/")
+  const [loading, setLoading] = useState<boolean>(isHome);
+  const prevPathRef = useRef<string>(pathname);
 
   useEffect(() => {
-    if (pathname === "/") {
-      try {
-        sessionStorage.setItem(DIRECT_SEEN_KEY, "1");
-      } catch {
-        // ignore storage restrictions
-      }
-      return;
-    }
+    const prev = prevPathRef.current;
+    prevPathRef.current = pathname;
 
-    try {
-      if (sessionStorage.getItem(DIRECT_SEEN_KEY) === "1") {
-        setLoading(false);
-      } else {
-        sessionStorage.setItem(DIRECT_SEEN_KEY, "1");
+    if (pathname === "/") {
+      // Trigger loading screen when navigating back to "/" from another page
+      if (prev !== "/") {
+        setLoading(true);
       }
-    } catch {
+    } else {
       setLoading(false);
     }
   }, [pathname]);
 
   const handleLoadingComplete = useCallback(() => {
-    try {
-      sessionStorage.setItem(DIRECT_SEEN_KEY, "1");
-    } catch {
-      // ignore storage restrictions
-    }
     setLoading(false);
   }, []);
 
   return (
     <LoadingContext.Provider value={{ isLoaded: !loading }}>
       <AnimatePresence>
-        {loading && (
-          <LoadingScreen
-            onComplete={handleLoadingComplete}
-            preloadHero={pathname === "/"}
-          />
+        {loading && isHome && (
+          <LoadingScreen onComplete={handleLoadingComplete} preloadHero />
         )}
       </AnimatePresence>
       <div>{children}</div>
