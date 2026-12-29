@@ -1,7 +1,54 @@
 "use client";
 
-import React, { useState } from "react";
-import { Check, Copy, Move, RotateCcw, SlidersHorizontal, X } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { Check, Copy, GripHorizontal, Move, RotateCcw, SlidersHorizontal, X } from "lucide-react";
+
+export type Pt = { x: number; y: number };
+
+export interface RibbonTuneState {
+  start: Pt;
+  arch1: Pt;
+  arch2: Pt;
+  rNeck: Pt;
+  chest: Pt;
+  lWaist: Pt;
+  backLoop: Pt;
+  rSide: Pt;
+  dress: Pt;
+  exit: Pt;
+  maxWidth: number;
+  scrollEndPx: number; // used on mobile (e.g. 220px)
+}
+
+export const DEFAULT_MOBILE_RIBBON: RibbonTuneState = {
+  start: { x: 42, y: 245 },
+  arch1: { x: 165, y: 350 },
+  arch2: { x: 375, y: 445 },
+  rNeck: { x: 365, y: 535 },
+  chest: { x: 110, y: 565 },
+  lWaist: { x: 40, y: 605 },
+  backLoop: { x: 385, y: 625 },
+  rSide: { x: 374, y: 665 },
+  dress: { x: 265, y: 730 },
+  exit: { x: 210, y: 790 },
+  maxWidth: 8.5,
+  scrollEndPx: 220,
+};
+
+export const DEFAULT_DESKTOP_RIBBON: RibbonTuneState = {
+  start: { x: 265, y: 292 },
+  arch1: { x: 465, y: 205 },
+  arch2: { x: 965, y: 245 },
+  rNeck: { x: 996, y: 368 },
+  chest: { x: 350, y: 468 },
+  lWaist: { x: 318, y: 580 },
+  backLoop: { x: 1095, y: 455 },
+  rSide: { x: 1072, y: 535 },
+  dress: { x: 870, y: 715 },
+  exit: { x: 720, y: 908 },
+  maxWidth: 13.5,
+  scrollEndPx: 1400,
+};
 
 export interface HeroEditState {
   heroHeightSvh: number;
@@ -18,6 +65,7 @@ export interface HeroEditState {
   ctaX: number;
   ctaY: number;
   ctaScale: number;
+  ribbon: RibbonTuneState;
 }
 
 export const DEFAULT_MOBILE_HERO: HeroEditState = {
@@ -35,6 +83,7 @@ export const DEFAULT_MOBILE_HERO: HeroEditState = {
   ctaX: 0,
   ctaY: 0,
   ctaScale: 1,
+  ribbon: DEFAULT_MOBILE_RIBBON,
 };
 
 export const DEFAULT_DESKTOP_HERO: HeroEditState = {
@@ -52,9 +101,10 @@ export const DEFAULT_DESKTOP_HERO: HeroEditState = {
   ctaX: 0,
   ctaY: 0,
   ctaScale: 1,
+  ribbon: DEFAULT_DESKTOP_RIBBON,
 };
 
-export type HeroLayerKey = "girls" | "logo" | "cta" | "marquee";
+export type HeroLayerKey = "girls" | "logo" | "cta" | "marquee" | "ribbon";
 
 interface HeroVisualEditorProps {
   activeLayer: HeroLayerKey;
@@ -115,8 +165,42 @@ export default function HeroVisualEditor({
   const [minimized, setMinimized] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const setField = (key: keyof HeroEditState, val: number) => {
+  // Movable panel position offset
+  const [panelPos, setPanelPos] = useState({ x: 0, y: 0 });
+  const dragPanelRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(
+    null
+  );
+
+  const startPanelDrag = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    e.stopPropagation();
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    dragPanelRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: panelPos.x,
+      origY: panelPos.y,
+    };
+  };
+
+  const movePanelDrag = (e: React.PointerEvent) => {
+    if (!dragPanelRef.current) return;
+    setPanelPos({
+      x: dragPanelRef.current.origX + (e.clientX - dragPanelRef.current.startX),
+      y: dragPanelRef.current.origY + (e.clientY - dragPanelRef.current.startY),
+    });
+  };
+
+  const endPanelDrag = () => {
+    dragPanelRef.current = null;
+  };
+
+  const setField = (key: Exclude<keyof HeroEditState, "ribbon">, val: number) => {
     onChange({ ...values, [key]: val });
+  };
+
+  const setRibbonField = (key: "maxWidth" | "scrollEndPx", val: number) => {
+    onChange({ ...values, ribbon: { ...values.ribbon, [key]: val } });
   };
 
   const handleCopy = async () => {
@@ -135,6 +219,7 @@ export default function HeroVisualEditor({
       <button
         type="button"
         onClick={() => setMinimized(false)}
+        style={{ transform: `translate(${panelPos.x}px, ${panelPos.y}px)` }}
         className="fixed bottom-4 left-4 z-[9998] inline-flex items-center gap-2 rounded-full bg-[#4A0808] text-[#F3EAD9] border-2 border-[#C9A24B] px-4 py-2.5 text-xs font-bold uppercase tracking-wider shadow-2xl"
       >
         <SlidersHorizontal size={14} /> Hero Tuner ({modeLabel})
@@ -143,11 +228,21 @@ export default function HeroVisualEditor({
   }
 
   return (
-    <div className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 sm:w-[330px] z-[9998] rounded-2xl bg-[#1A0505]/95 backdrop-blur-md text-[#F3EAD9] border border-[#C9A24B]/50 shadow-2xl p-3.5 text-xs">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/10">
+    <div
+      style={{ transform: `translate(${panelPos.x}px, ${panelPos.y}px)` }}
+      className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 sm:w-[345px] z-[9998] rounded-2xl bg-[#1A0505]/95 backdrop-blur-md text-[#F3EAD9] border border-[#C9A24B]/50 shadow-2xl p-3.5 text-xs"
+    >
+      {/* Draggable Header */}
+      <div
+        onPointerDown={startPanelDrag}
+        onPointerMove={movePanelDrag}
+        onPointerUp={endPanelDrag}
+        style={{ touchAction: "none" }}
+        className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/10 cursor-grab active:cursor-grabbing select-none"
+      >
         <div className="flex items-center gap-1.5 font-bold text-[11px] uppercase tracking-wider text-[#C9A24B]">
-          <Move size={13} /> Hero Tuner · {modeLabel}
+          <GripHorizontal size={14} />
+          <Move size={12} /> Tuner · {modeLabel}
         </div>
         <div className="flex items-center gap-1.5">
           <button
@@ -178,13 +273,14 @@ export default function HeroVisualEditor({
       </div>
 
       {/* Layer Tabs */}
-      <div className="grid grid-cols-4 gap-1 mb-3">
+      <div className="grid grid-cols-5 gap-1 mb-3">
         {(
           [
             { id: "girls", label: "Girls" },
             { id: "logo", label: "Logo" },
+            { id: "ribbon", label: "Ribbon" },
             { id: "cta", label: "CTA" },
-            { id: "marquee", label: "Marquee" },
+            { id: "marquee", label: "Bar" },
           ] as const
         ).map((tab) => (
           <button
@@ -203,11 +299,11 @@ export default function HeroVisualEditor({
       </div>
 
       {/* Active Layer Sliders */}
-      <div className="space-y-2.5 max-h-[34vh] overflow-y-auto pr-1">
+      <div className="space-y-2.5 max-h-[32vh] overflow-y-auto pr-1">
         {activeLayer === "girls" && (
           <>
             <p className="text-[10px] text-[#F3EAD9]/60">
-              Tip: Drag the girls directly on screen or use sliders. Down (+) hides behind marquee.
+              Drag the girls directly on screen or use sliders. Down (+) hides behind marquee.
             </p>
             <SliderRow
               label="Up / Down (Hide in Marquee)"
@@ -258,7 +354,7 @@ export default function HeroVisualEditor({
         {activeLayer === "logo" && (
           <>
             <p className="text-[10px] text-[#F3EAD9]/60">
-              Tip: Drag BAGHEERA DELHI directly on screen. Move down (+) to tuck behind girls&apos; heads.
+              Drag BAGHEERA DELHI directly on screen. Move down (+) to tuck behind girls&apos; heads.
             </p>
             <SliderRow
               label="Above / Below"
@@ -298,10 +394,36 @@ export default function HeroVisualEditor({
               label="Arch / Height Stretch"
               value={values.logoScaleY}
               min={0.6}
-              max={2.0}
+              max={2.2}
               step={0.02}
               unit="x"
               onChange={(v) => setField("logoScaleY", v)}
+            />
+          </>
+        )}
+
+        {activeLayer === "ribbon" && (
+          <>
+            <p className="text-[10px] text-[#C9A24B]">
+              Drag the gold/red dots directly on the hero to reshape the GSAP ribbon around the girls!
+            </p>
+            <SliderRow
+              label="Ribbon Thickness"
+              value={values.ribbon.maxWidth}
+              min={4}
+              max={22}
+              step={0.5}
+              unit="px"
+              onChange={(v) => setRibbonField("maxWidth", v)}
+            />
+            <SliderRow
+              label="Scroll Distance (Speed)"
+              value={values.ribbon.scrollEndPx}
+              min={120}
+              max={1800}
+              step={20}
+              unit="px"
+              onChange={(v) => setRibbonField("scrollEndPx", v)}
             />
           </>
         )}

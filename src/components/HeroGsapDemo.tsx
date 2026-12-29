@@ -1,8 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  DEFAULT_DESKTOP_RIBBON,
+  DEFAULT_MOBILE_RIBBON,
+  type Pt,
+  type RibbonTuneState,
+} from "@/components/HeroVisualEditor";
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -11,9 +17,10 @@ interface HeroGsapDemoProps {
   heroRef: React.RefObject<HTMLElement | null>;
   mobilePinRef?: React.RefObject<HTMLDivElement | null>;
   isLoaded?: boolean;
+  ribbonOverride?: RibbonTuneState;
+  showRibbonHandles?: boolean;
+  onRibbonChange?: (next: RibbonTuneState) => void;
 }
-
-type Pt = { x: number; y: number };
 
 function continueTangent(prevP2: Pt, joint: Pt, scale = 1): Pt {
   return {
@@ -88,74 +95,38 @@ function buildCubicRibbon(
   };
 }
 
-// ── DESKTOP PATHS (1440 x 900) ──
-// 1. BACK_1: Left of raised arm -> arches smoothly behind heads -> right girl's neck
-const D_B1_P0: Pt = { x: 265, y: 292 };
-const D_B1_P1: Pt = { x: 465, y: 205 };
-const D_B1_P2: Pt = { x: 965, y: 245 };
-const D_B1_P3: Pt = { x: 996, y: 368 };
+type HandleKey =
+  | "start"
+  | "arch1"
+  | "arch2"
+  | "rNeck"
+  | "chest"
+  | "lWaist"
+  | "backLoop"
+  | "rSide"
+  | "dress"
+  | "exit";
 
-// 2. FRONT_1: Comes cleanly from right girl's neck -> sweeps across chest -> wraps outside golden bag
-const D_F1_P0: Pt = D_B1_P3;
-const D_F1_P1: Pt = continueTangent(D_B1_P2, D_B1_P3, 0.85);
-const D_F1_P2: Pt = { x: 350, y: 468 };
-const D_F1_P3: Pt = { x: 318, y: 580 };
-
-const D_B2_P0: Pt = D_F1_P3;
-const D_B2_P1: Pt = continueTangent(D_F1_P2, D_F1_P3, 0.85);
-const D_B2_P2: Pt = { x: 1095, y: 455 };
-const D_B2_P3: Pt = { x: 1072, y: 535 };
-
-const D_F2_P0: Pt = D_B2_P3;
-const D_F2_P1: Pt = continueTangent(D_B2_P2, D_B2_P3, 0.9);
-const D_F2_P2: Pt = { x: 870, y: 715 };
-const D_F2_P3: Pt = { x: 720, y: 908 };
-
-const DESKTOP_SEGMENTS = {
-  viewBox: "0 0 1440 900",
-  backMaskW: 36,
-  frontMaskW: 40,
-  back1: buildCubicRibbon(D_B1_P0, D_B1_P1, D_B1_P2, D_B1_P3, 12, 2.2, true, true),
-  front1: buildCubicRibbon(D_F1_P0, D_F1_P1, D_F1_P2, D_F1_P3, 13.5, 2.2, true, true),
-  back2: buildCubicRibbon(D_B2_P0, D_B2_P1, D_B2_P2, D_B2_P3, 12, 2.2, true, true),
-  front2: buildCubicRibbon(D_F2_P0, D_F2_P1, D_F2_P2, D_F2_P3, 13.5, 2.2, true, false),
-};
-
-// ── MOBILE PORTRAIT PATHS (420 x 840) — Smooth turn at right girl's neck, pours into marquee at y~785 ──
-const M_B1_P0: Pt = { x: 42, y: 295 };
-const M_B1_P1: Pt = { x: 165, y: 350 };
-const M_B1_P2: Pt = { x: 375, y: 445 };
-const M_B1_P3: Pt = { x: 365, y: 535 };
-
-const M_F1_P0: Pt = M_B1_P3;
-const M_F1_P1: Pt = continueTangent(M_B1_P2, M_B1_P3, 0.35);
-const M_F1_P2: Pt = { x: 110, y: 565 };
-const M_F1_P3: Pt = { x: 40, y: 605 };
-
-const M_B2_P0: Pt = M_F1_P3;
-const M_B2_P1: Pt = continueTangent(M_F1_P2, M_F1_P3, 0.55);
-const M_B2_P2: Pt = { x: 385, y: 625 };
-const M_B2_P3: Pt = { x: 374, y: 665 };
-
-const M_F2_P0: Pt = M_B2_P3;
-const M_F2_P1: Pt = continueTangent(M_B2_P2, M_B2_P3, 0.65);
-const M_F2_P2: Pt = { x: 265, y: 730 };
-const M_F2_P3: Pt = { x: 210, y: 790 };
-
-const MOBILE_SEGMENTS = {
-  viewBox: "0 0 420 840",
-  backMaskW: 20,
-  frontMaskW: 22,
-  back1: buildCubicRibbon(M_B1_P0, M_B1_P1, M_B1_P2, M_B1_P3, 7.5, 1.5, true, true),
-  front1: buildCubicRibbon(M_F1_P0, M_F1_P1, M_F1_P2, M_F1_P3, 8.5, 1.5, true, true),
-  back2: buildCubicRibbon(M_B2_P0, M_B2_P1, M_B2_P2, M_B2_P3, 7.5, 1.5, true, true),
-  front2: buildCubicRibbon(M_F2_P0, M_F2_P1, M_F2_P2, M_F2_P3, 8.5, 1.5, true, false),
-};
+const HANDLE_LIST: { key: HandleKey; label: string }[] = [
+  { key: "start", label: "1 Start" },
+  { key: "arch1", label: "2 Arch" },
+  { key: "arch2", label: "3 Curve" },
+  { key: "rNeck", label: "4 Neck" },
+  { key: "chest", label: "5 Chest" },
+  { key: "lWaist", label: "6 Waist" },
+  { key: "backLoop", label: "7 Back" },
+  { key: "rSide", label: "8 Side" },
+  { key: "dress", label: "9 Dress" },
+  { key: "exit", label: "10 Exit" },
+];
 
 export function HeroGsapCoutureRibbon({
   heroRef,
   mobilePinRef,
   isLoaded = true,
+  ribbonOverride,
+  showRibbonHandles = false,
+  onRibbonChange,
 }: HeroGsapDemoProps) {
   const [isMobile, setIsMobile] = useState(false);
 
@@ -169,6 +140,9 @@ export function HeroGsapCoutureRibbon({
   const fBack2Ref = useRef<SVGPathElement | null>(null);
   const fFront2Ref = useRef<SVGPathElement | null>(null);
 
+  const handleSvgRef = useRef<SVGSVGElement | null>(null);
+  const dragHandleRef = useRef<HandleKey | null>(null);
+
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 1023px)");
     const update = () => setIsMobile(mq.matches);
@@ -176,6 +150,30 @@ export function HeroGsapCoutureRibbon({
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
+
+  const activePts = ribbonOverride ?? (isMobile ? DEFAULT_MOBILE_RIBBON : DEFAULT_DESKTOP_RIBBON);
+  const vbW = isMobile ? 420 : 1440;
+  const vbH = isMobile ? 840 : 900;
+
+  const seg = useMemo(() => {
+    const minW = isMobile ? 1.5 : 2.2;
+    const backMax = Math.max(4, activePts.maxWidth - 1);
+    const frontMax = activePts.maxWidth;
+
+    const f1p1 = continueTangent(activePts.arch2, activePts.rNeck, isMobile ? 0.35 : 0.85);
+    const b2p1 = continueTangent(activePts.chest, activePts.lWaist, isMobile ? 0.55 : 0.85);
+    const f2p1 = continueTangent(activePts.backLoop, activePts.rSide, isMobile ? 0.65 : 0.9);
+
+    return {
+      viewBox: `0 0 ${vbW} ${vbH}`,
+      backMaskW: isMobile ? 22 : 38,
+      frontMaskW: isMobile ? 24 : 42,
+      back1: buildCubicRibbon(activePts.start, activePts.arch1, activePts.arch2, activePts.rNeck, backMax, minW, true, true),
+      front1: buildCubicRibbon(activePts.rNeck, f1p1, activePts.chest, activePts.lWaist, frontMax, minW, true, true),
+      back2: buildCubicRibbon(activePts.lWaist, b2p1, activePts.backLoop, activePts.rSide, backMax, minW, true, true),
+      front2: buildCubicRibbon(activePts.rSide, f2p1, activePts.dress, activePts.exit, frontMax, minW, true, false),
+    };
+  }, [activePts, isMobile, vbW, vbH]);
 
   useEffect(() => {
     if (!isLoaded) return;
@@ -186,6 +184,8 @@ export function HeroGsapCoutureRibbon({
   }, [isLoaded, isMobile]);
 
   useEffect(() => {
+    if (showRibbonHandles) return; // Pause scroll scrubbing while user is dragging handles
+
     const heroEl = heroRef.current;
     const maskPaths = [
       mBack1Ref.current,
@@ -225,7 +225,7 @@ export function HeroGsapCoutureRibbon({
         scrollTrigger: {
           trigger: pinTarget,
           start: "top top",
-          end: isMobile ? "+=220" : "+=170%",
+          end: `+=${activePts.scrollEndPx}`,
           pin: true,
           pinSpacing: true,
           scrub: isMobile ? true : 0.4,
@@ -247,7 +247,7 @@ export function HeroGsapCoutureRibbon({
         );
       }
 
-      // Phase 1: DRAW ON (gapless handoffs at 0.19, 0.36, 0.53, 0.70)
+      // Phase 1: DRAW ON
       tl.set(fBack1Ref.current, { opacity: 1 }, 0.02);
       tl.to(mBack1Ref.current, { strokeDashoffset: 0, ease: "none", duration: 0.17 }, 0.02);
 
@@ -260,7 +260,7 @@ export function HeroGsapCoutureRibbon({
       tl.set(fFront2Ref.current, { opacity: 1 }, 0.53);
       tl.to(mFront2Ref.current, { strokeDashoffset: 0, ease: "none", duration: 0.17 }, 0.53);
 
-      // Phase 2: DRAW OFF (gapless tail-to-head chain: 0.42 → 0.565 → 0.71 → 0.855 → 1.00)
+      // Phase 2: DRAW OFF
       tl.to(
         mBack1Ref.current,
         { strokeDashoffset: -lens[0], ease: "none", duration: 0.145 },
@@ -291,9 +291,40 @@ export function HeroGsapCoutureRibbon({
     }, heroEl);
 
     return () => ctx.revert();
-  }, [heroRef, isMobile]);
+  }, [heroRef, mobilePinRef, isMobile, seg, activePts.scrollEndPx, showRibbonHandles]);
 
-  const seg = isMobile ? MOBILE_SEGMENTS : DESKTOP_SEGMENTS;
+  // Convert screen pointer coordinates into SVG viewBox coordinates
+  const clientToSvg = (clientX: number, clientY: number): Pt | null => {
+    const svg = handleSvgRef.current;
+    if (!svg) return null;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    const res = pt.matrixTransform(ctm.inverse());
+    return { x: Math.round(res.x), y: Math.round(res.y) };
+  };
+
+  const onHandlePointerDown = (key: HandleKey, e: React.PointerEvent) => {
+    e.stopPropagation();
+    (e.currentTarget as Element).setPointerCapture(e.pointerId);
+    dragHandleRef.current = key;
+  };
+
+  const onHandlePointerMove = (e: React.PointerEvent) => {
+    if (!dragHandleRef.current || !onRibbonChange) return;
+    const nextPt = clientToSvg(e.clientX, e.clientY);
+    if (!nextPt) return;
+    onRibbonChange({
+      ...activePts,
+      [dragHandleRef.current]: nextPt,
+    });
+  };
+
+  const onHandlePointerUp = () => {
+    dragHandleRef.current = null;
+  };
 
   return (
     <>
@@ -306,31 +337,39 @@ export function HeroGsapCoutureRibbon({
           className="w-full h-full"
           preserveAspectRatio={isMobile ? "xMidYMid meet" : "xMidYMid slice"}
         >
-          <defs>
-            <mask id="physMaskBack1">
-              <path
-                ref={mBack1Ref}
-                d={seg.back1.centerPath}
-                stroke="white"
-                strokeWidth={seg.backMaskW}
-                strokeLinecap="butt"
-                fill="none"
-              />
-            </mask>
-            <mask id="physMaskBack2">
-              <path
-                ref={mBack2Ref}
-                d={seg.back2.centerPath}
-                stroke="white"
-                strokeWidth={seg.backMaskW}
-                strokeLinecap="butt"
-                fill="none"
-              />
-            </mask>
-          </defs>
-
-          <path ref={fBack1Ref} d={seg.back1.fillPath} fill="#4A0808" mask="url(#physMaskBack1)" opacity="0" />
-          <path ref={fBack2Ref} d={seg.back2.fillPath} fill="#4A0808" mask="url(#physMaskBack2)" opacity="0" />
+          {showRibbonHandles ? (
+            <>
+              <path d={seg.back1.fillPath} fill="#4A0808" opacity="0.65" />
+              <path d={seg.back2.fillPath} fill="#4A0808" opacity="0.65" />
+            </>
+          ) : (
+            <>
+              <defs>
+                <mask id="physMaskBack1">
+                  <path
+                    ref={mBack1Ref}
+                    d={seg.back1.centerPath}
+                    stroke="white"
+                    strokeWidth={seg.backMaskW}
+                    strokeLinecap="butt"
+                    fill="none"
+                  />
+                </mask>
+                <mask id="physMaskBack2">
+                  <path
+                    ref={mBack2Ref}
+                    d={seg.back2.centerPath}
+                    stroke="white"
+                    strokeWidth={seg.backMaskW}
+                    strokeLinecap="butt"
+                    fill="none"
+                  />
+                </mask>
+              </defs>
+              <path ref={fBack1Ref} d={seg.back1.fillPath} fill="#4A0808" mask="url(#physMaskBack1)" opacity="0" />
+              <path ref={fBack2Ref} d={seg.back2.fillPath} fill="#4A0808" mask="url(#physMaskBack2)" opacity="0" />
+            </>
+          )}
         </svg>
       </div>
 
@@ -343,33 +382,87 @@ export function HeroGsapCoutureRibbon({
           className="w-full h-full"
           preserveAspectRatio={isMobile ? "xMidYMid meet" : "xMidYMid slice"}
         >
-          <defs>
-            <mask id="physMaskFront1">
-              <path
-                ref={mFront1Ref}
-                d={seg.front1.centerPath}
-                stroke="white"
-                strokeWidth={seg.frontMaskW}
-                strokeLinecap="butt"
-                fill="none"
-              />
-            </mask>
-            <mask id="physMaskFront2">
-              <path
-                ref={mFront2Ref}
-                d={seg.front2.centerPath}
-                stroke="white"
-                strokeWidth={seg.frontMaskW}
-                strokeLinecap="butt"
-                fill="none"
-              />
-            </mask>
-          </defs>
-
-          <path ref={fFront1Ref} d={seg.front1.fillPath} fill="#4A0808" mask="url(#physMaskFront1)" opacity="0" />
-          <path ref={fFront2Ref} d={seg.front2.fillPath} fill="#4A0808" mask="url(#physMaskFront2)" opacity="0" />
+          {showRibbonHandles ? (
+            <>
+              <path d={seg.front1.fillPath} fill="#4A0808" opacity="0.95" />
+              <path d={seg.front2.fillPath} fill="#4A0808" opacity="0.95" />
+            </>
+          ) : (
+            <>
+              <defs>
+                <mask id="physMaskFront1">
+                  <path
+                    ref={mFront1Ref}
+                    d={seg.front1.centerPath}
+                    stroke="white"
+                    strokeWidth={seg.frontMaskW}
+                    strokeLinecap="butt"
+                    fill="none"
+                  />
+                </mask>
+                <mask id="physMaskFront2">
+                  <path
+                    ref={mFront2Ref}
+                    d={seg.front2.centerPath}
+                    stroke="white"
+                    strokeWidth={seg.frontMaskW}
+                    strokeLinecap="butt"
+                    fill="none"
+                  />
+                </mask>
+              </defs>
+              <path ref={fFront1Ref} d={seg.front1.fillPath} fill="#4A0808" mask="url(#physMaskFront1)" opacity="0" />
+              <path ref={fFront2Ref} d={seg.front2.fillPath} fill="#4A0808" mask="url(#physMaskFront2)" opacity="0" />
+            </>
+          )}
         </svg>
       </div>
+
+      {/* INTERACTIVE RIBBON HANDLE OVERLAY (only when Ribbon tab is active in ?edit=hero) */}
+      {showRibbonHandles && (
+        <div className="absolute inset-0 z-[40] pointer-events-none">
+          <svg
+            ref={handleSvgRef}
+            viewBox={seg.viewBox}
+            className="w-full h-full"
+            preserveAspectRatio={isMobile ? "xMidYMid meet" : "xMidYMid slice"}
+          >
+            {HANDLE_LIST.map((h) => {
+              const pt = activePts[h.key];
+              const r = isMobile ? 9 : 16;
+              return (
+                <g
+                  key={h.key}
+                  onPointerDown={(e) => onHandlePointerDown(h.key, e)}
+                  onPointerMove={onHandlePointerMove}
+                  onPointerUp={onHandlePointerUp}
+                  style={{ pointerEvents: "auto", cursor: "grab", touchAction: "none" }}
+                >
+                  <circle
+                    cx={pt.x}
+                    cy={pt.y}
+                    r={r}
+                    fill="#C9A24B"
+                    stroke="#1A0505"
+                    strokeWidth={isMobile ? 2.5 : 4}
+                  />
+                  <text
+                    x={pt.x}
+                    y={pt.y - r - 4}
+                    textAnchor="middle"
+                    fill="#1A0505"
+                    fontSize={isMobile ? 10 : 18}
+                    fontWeight="700"
+                    className="select-none"
+                  >
+                    {h.label}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+      )}
     </>
   );
 }

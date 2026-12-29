@@ -146,8 +146,22 @@ export default function HomePageClient() {
       try {
         const m = localStorage.getItem("bagheera_hero_tune_mobile");
         const d = localStorage.getItem("bagheera_hero_tune_desktop");
-        if (m) setMobileTune({ ...DEFAULT_MOBILE_HERO, ...JSON.parse(m) });
-        if (d) setDesktopTune({ ...DEFAULT_DESKTOP_HERO, ...JSON.parse(d) });
+        if (m) {
+          const parsed = JSON.parse(m);
+          setMobileTune({
+            ...DEFAULT_MOBILE_HERO,
+            ...parsed,
+            ribbon: { ...DEFAULT_MOBILE_HERO.ribbon, ...(parsed.ribbon ?? {}) },
+          });
+        }
+        if (d) {
+          const parsed = JSON.parse(d);
+          setDesktopTune({
+            ...DEFAULT_DESKTOP_HERO,
+            ...parsed,
+            ribbon: { ...DEFAULT_DESKTOP_HERO.ribbon, ...(parsed.ribbon ?? {}) },
+          });
+        }
       } catch {
         // ignore storage errors
       }
@@ -335,7 +349,16 @@ export default function HomePageClient() {
         </motion.div>
 
         {/* GSAP Final (#2 Evolved): Couture Burgundy Satin Ribbon 360° Wrap -> Marquee */}
-        <HeroGsapCoutureRibbon heroRef={heroRef} mobilePinRef={mobilePinRef} isLoaded={isLoaded} />
+        <HeroGsapCoutureRibbon
+          heroRef={heroRef}
+          mobilePinRef={mobilePinRef}
+          isLoaded={isLoaded}
+          ribbonOverride={editMode ? activeTune.ribbon : undefined}
+          showRibbonHandles={editMode && activeLayer === "ribbon"}
+          onRibbonChange={(nextRibbon) =>
+            setActiveTune({ ...activeTune, ribbon: nextRibbon })
+          }
+        />
 
         {/* Mobile-Only Editorial Tagline + CTA (Cleanly tucked under navbar, zero overlap with flute/heads) */}
         <motion.div
