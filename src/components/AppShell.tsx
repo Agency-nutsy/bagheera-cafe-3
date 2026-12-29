@@ -2,12 +2,8 @@
 
 import { useState, useCallback, createContext, useContext, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import dynamic from "next/dynamic";
-import { AnimatePresence, motion } from "framer-motion";
-
-const LoadingScreen = dynamic(() => import("@/components/LoadingScreen"), {
-  ssr: false,
-});
+import { AnimatePresence } from "framer-motion";
+import LoadingScreen from "@/components/LoadingScreen";
 
 const LoadingContext = createContext({ isLoaded: false });
 
@@ -41,14 +37,6 @@ const AppShell = ({ children }: { children: React.ReactNode }) => {
   return (
     <LoadingContext.Provider value={{ isLoaded: !loading }}>
       <AnimatePresence>
-        {loading && isHome && (
-          <motion.div
-            key="ssr-curtain"
-            className="fixed inset-0 z-[99998] bg-parchment pointer-events-none"
-            exit={{ y: "-100%" }}
-            transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
-          />
-        )}
         {loading && isHome && (
           <LoadingScreen
             key="lottie-loader"

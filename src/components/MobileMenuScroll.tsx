@@ -64,6 +64,7 @@ export default function MobileMenuScroll({ items }: MobileMenuScrollProps) {
               src={item.img}
               alt={item.name}
               fill
+              loading="lazy"
               className="object-cover"
               sizes="82vw"
             />

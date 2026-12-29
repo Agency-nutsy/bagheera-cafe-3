@@ -43,13 +43,12 @@ interface LoadingScreenProps {
 
 const LoadingScreen = ({ onComplete, preloadHero = true }: LoadingScreenProps) => {
   const [position, setPosition] = useState(40);
-  const [pantherReady, setPantherReady] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     let cancelled = false;
     document.body.style.overflow = "hidden";
-
-    const fallbackReady = setTimeout(() => setPantherReady(true), 140);
 
     const t1 = setTimeout(() => setPosition(47), 150);
     const t2 = setTimeout(() => setPosition(54), 450);
@@ -75,7 +74,6 @@ const LoadingScreen = ({ onComplete, preloadHero = true }: LoadingScreenProps) =
     return () => {
       cancelled = true;
       document.body.style.overflow = "unset";
-      clearTimeout(fallbackReady);
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
@@ -89,13 +87,7 @@ const LoadingScreen = ({ onComplete, preloadHero = true }: LoadingScreenProps) =
       transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
     >
       {/* Center-Aligned Running Burgundy Bagheera Panther (+25% size, travels 40% → 60%) */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: pantherReady ? 1 : 0 }}
-        transition={{ duration: 0.14, ease: "easeOut" }}
-        className="relative z-10 w-full h-[120px]"
-        aria-hidden
-      >
+      <div className="relative z-10 w-full h-[120px]" aria-hidden>
         <div
           className="absolute bottom-0 left-1/2"
           style={{
@@ -113,16 +105,17 @@ const LoadingScreen = ({ onComplete, preloadHero = true }: LoadingScreenProps) =
                 "brightness(0) saturate(100%) invert(8%) sepia(87%) saturate(4600%) hue-rotate(352deg) brightness(62%) contrast(115%)",
             }}
           >
-            <Lottie
-              animationData={catAnimation}
-              loop={true}
-              autoplay={true}
-              rendererSettings={{ progressiveLoad: false }}
-              onDOMLoaded={() => setPantherReady(true)}
-            />
+            {mounted && (
+              <Lottie
+                animationData={catAnimation}
+                loop={true}
+                autoplay={true}
+                rendererSettings={{ progressiveLoad: false }}
+              />
+            )}
           </div>
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 };
