@@ -97,14 +97,13 @@ const LoadingScreen = ({ onComplete, preloadHero = true }: LoadingScreenProps) =
         aria-hidden
       >
         <div
-          className="absolute bottom-0"
+          className="absolute bottom-0 left-1/2"
           style={{
-            left: `${position}%`,
-            transform: "translateX(-50%)",
-            transition: "left 0.32s cubic-bezier(.2,.9,.2,1)",
+            transform: `translateX(calc(-50% + ${(position - 50) * 1.4}vw))`,
+            transition: "transform 0.32s cubic-bezier(.2,.9,.2,1)",
             pointerEvents: "none",
             width: 190,
-            willChange: "left, transform",
+            willChange: "transform",
           }}
         >
           {/* Matches #4A0808 Dark Burgundy hero text color */}

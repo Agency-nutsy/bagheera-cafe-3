@@ -184,7 +184,9 @@ export function HeroGsapCoutureRibbon({
   }, [isLoaded, isMobile]);
 
   useEffect(() => {
-    if (showRibbonHandles || isMobile) return; // Desktop-only GSAP ribbon unless editing handles
+    if (showRibbonHandles) return; // Pause scroll scrubbing while user is dragging handles
+    // Check viewport synchronously so mobile NEVER mounts a temporary pin-spacer (CLS 0.50 fix)
+    if (window.matchMedia("(max-width: 1023px)").matches) return;
 
     const heroEl = heroRef.current;
     const maskPaths = [

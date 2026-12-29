@@ -165,7 +165,7 @@ export default function ContactPageClient() {
               className="w-full h-[320px] sm:h-[360px] md:h-full md:min-h-[340px] rounded-3xl border border-[#4A0808]/15 bg-[#FAF5EB] shadow-[0_16px_40px_rgba(74,8,8,0.1)] block"
               style={{ width: "100%", minWidth: "100%", minHeight: "320px", border: 0, display: "block" }}
               allowFullScreen
-              loading="eager"
+              loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
               title="Bagheera Delhi Location Map"
             />

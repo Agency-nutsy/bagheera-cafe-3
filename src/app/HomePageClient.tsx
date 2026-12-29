@@ -707,6 +707,7 @@ export default function HomePageClient() {
                         src={item.img}
                         alt={item.name}
                         fill
+                        loading="lazy"
                         className="object-cover"
                         sizes="(max-width: 1024px) 100vw, 50vw"
                       />
@@ -792,6 +793,7 @@ export default function HomePageClient() {
                         src={vibeNeonBarImg}
                         alt="Bagheera Neon Bar & Cafe"
                         fill
+                        loading="lazy"
                         className="object-cover"
                         sizes="(max-width: 1024px) 50vw, 30vw"
                       />
@@ -801,6 +803,7 @@ export default function HomePageClient() {
                         src={pizzaImg}
                         alt="Fresh Paneer Tikka Pizza at Bagheera"
                         fill
+                        loading="lazy"
                         className="object-cover"
                         sizes="(max-width: 1024px) 50vw, 30vw"
                       />
@@ -810,6 +813,7 @@ export default function HomePageClient() {
                         src={cloudscapeNightImg}
                         alt="Bagheera Night Vibes"
                         fill
+                        loading="lazy"
                         className="object-cover object-[50%_18%]"
                         sizes="(max-width: 1024px) 100vw, 55vw"
                       />
@@ -984,7 +988,7 @@ export default function HomePageClient() {
                 className="w-full h-[320px] sm:h-[360px] md:h-[400px] rounded-3xl border border-[#4A0808]/15 bg-[#FAF5EB] shadow-[0_20px_50px_rgba(74,8,8,0.12)] block"
                 style={{ width: "100%", minWidth: "100%", minHeight: "320px", border: 0, display: "block" }}
                 allowFullScreen
-                loading="eager"
+                loading="lazy"
                 referrerPolicy="strict-origin-when-cross-origin"
                 title="Bagheera Delhi Location Map"
               />
