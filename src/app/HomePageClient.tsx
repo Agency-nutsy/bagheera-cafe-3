@@ -8,13 +8,18 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import ScrollReveal from "@/components/ScrollReveal";
 import QuickBookingForm from "@/components/QuickBookingForm";
 import ReelCard from "@/components/ReelCard";
+import dynamic from "next/dynamic";
 import MobileMenuScroll from "@/components/MobileMenuScroll";
-import HeroVisualEditor, {
+import {
   DEFAULT_DESKTOP_HERO,
   DEFAULT_MOBILE_HERO,
   type HeroEditState,
   type HeroLayerKey,
 } from "@/components/HeroVisualEditor";
+
+const HeroVisualEditor = dynamic(() => import("@/components/HeroVisualEditor"), {
+  ssr: false,
+});
 import { HeroGsapCoutureRibbon } from "@/components/HeroGsapDemo";
 import { useAppLoaded } from "@/components/AppShell";
 import { BUSINESS_CONFIG } from "@/config/business";

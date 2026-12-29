@@ -2,8 +2,12 @@
 
 import { useState, useCallback, createContext, useContext, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import dynamic from "next/dynamic";
 import { AnimatePresence } from "framer-motion";
-import LoadingScreen from "@/components/LoadingScreen";
+
+const LoadingScreen = dynamic(() => import("@/components/LoadingScreen"), {
+  ssr: false,
+});
 
 const LoadingContext = createContext({ isLoaded: false });
 
