@@ -283,7 +283,7 @@ export default function HomePageClient() {
                 }
               : undefined
           }
-          className={`absolute top-[25.3svh] sm:top-[24svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform ${
+          className={`absolute top-[21svh] sm:top-[22svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform ${
             editMode && activeLayer === "logo" ? "outline-2 outline-dashed outline-[#9A0500]" : ""
           }`}
         >
@@ -295,7 +295,7 @@ export default function HomePageClient() {
           >
             <motion.div
               style={{ x: logoX, y: logoY }}
-              className="relative w-[96vw] sm:w-[98vw] lg:w-[102vw] max-w-[1580px] aspect-[3.2/1] scale-x-[1.21] scale-y-[2] sm:scale-y-[1.2] lg:scale-x-[1.12] lg:scale-y-100 origin-center"
+              className="relative w-[96vw] sm:w-[98vw] lg:w-[102vw] max-w-[1580px] aspect-[3.2/1] scale-x-[1.44] scale-y-[2.42] sm:scale-y-[1.2] lg:scale-x-[1.12] lg:scale-y-100 origin-center"
             >
               <Image
                 src={archedLogoImg}
@@ -386,7 +386,7 @@ export default function HomePageClient() {
                 }
               : undefined
           }
-          className={`absolute bottom-[25px] lg:bottom-0 -translate-x-[4px] lg:translate-x-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end origin-bottom will-change-transform ${
+          className={`absolute bottom-[33px] lg:bottom-0 -translate-x-[7px] lg:translate-x-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end origin-bottom will-change-transform ${
             editMode && activeLayer === "girls" ? "outline-2 outline-dashed outline-[#C9A24B]" : ""
           }`}
         >
@@ -394,7 +394,7 @@ export default function HomePageClient() {
             initial={{ opacity: 0, y: 110 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 110 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-[132vw] sm:w-[104vw] lg:w-[78vw] max-w-[1320px] h-[50svh] sm:h-[62svh] lg:h-[calc(100svh-96px)] shrink-0 origin-bottom scale-y-[1.18] lg:scale-y-100"
+            className="relative w-[132vw] sm:w-[104vw] lg:w-[78vw] max-w-[1320px] h-[50svh] sm:h-[62svh] lg:h-[calc(100svh-96px)] shrink-0 origin-bottom scale-x-[1.02] scale-y-[1.20] lg:scale-x-100 lg:scale-y-100"
           >
             <Image
               src={heroTrioImg}
