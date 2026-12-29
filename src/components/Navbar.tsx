@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -30,11 +31,16 @@ const Navbar = () => {
 
   useEffect(() => {
     if (!bookingOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setBookingOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [bookingOpen]);
 
   useEffect(() => {
@@ -181,37 +187,41 @@ const Navbar = () => {
         </motion.div>
       )}
 
-      {/* Global Quick Booking Modal */}
-      <AnimatePresence>
-        {bookingOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setBookingOpen(false)}
-            className="fixed inset-0 z-[100] bg-[#140303]/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 16 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-xl my-auto"
-            >
-              <button
-                type="button"
+      {/* Global Quick Booking Modal (Portaled to document.body above all stacking contexts) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {bookingOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 onClick={() => setBookingOpen(false)}
-                aria-label="Close booking form"
-                className="absolute -top-3 -right-3 z-20 w-9 h-9 rounded-full bg-[#FAF5EB] text-[#252525] border-2 border-[#252525] shadow-[3px_3px_0px_#252525] flex items-center justify-center hover:bg-[#9A0500] hover:text-white transition-colors"
+                className="fixed inset-0 z-[9999] bg-[#140303]/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
               >
-                <X size={16} />
-              </button>
-              <QuickBookingForm />
-            </motion.div>
-          </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 16 }}
+                  transition={{ duration: 0.2 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-xl my-auto"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setBookingOpen(false)}
+                    aria-label="Close booking form"
+                    className="absolute -top-3 -right-3 z-20 w-9 h-9 rounded-full bg-[#FAF5EB] text-[#252525] border-2 border-[#252525] shadow-[3px_3px_0px_#252525] flex items-center justify-center hover:bg-[#9A0500] hover:text-white transition-colors"
+                  >
+                    <X size={16} />
+                  </button>
+                  <QuickBookingForm />
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </motion.nav>
   );
 };
