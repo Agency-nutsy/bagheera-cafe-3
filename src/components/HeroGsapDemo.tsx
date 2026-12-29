@@ -9,6 +9,7 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 
 interface HeroGsapDemoProps {
   heroRef: React.RefObject<HTMLElement | null>;
+  mobilePinRef?: React.RefObject<HTMLDivElement | null>;
   isLoaded?: boolean;
 }
 
@@ -151,7 +152,11 @@ const MOBILE_SEGMENTS = {
   front2: buildCubicRibbon(M_F2_P0, M_F2_P1, M_F2_P2, M_F2_P3, 8.5, 1.5, true, false),
 };
 
-export function HeroGsapCoutureRibbon({ heroRef, isLoaded = true }: HeroGsapDemoProps) {
+export function HeroGsapCoutureRibbon({
+  heroRef,
+  mobilePinRef,
+  isLoaded = true,
+}: HeroGsapDemoProps) {
   const [isMobile, setIsMobile] = useState(false);
 
   const mBack1Ref = useRef<SVGPathElement | null>(null);
@@ -213,13 +218,16 @@ export function HeroGsapCoutureRibbon({ heroRef, isLoaded = true }: HeroGsapDemo
         gsap.set(logoWrap, { clipPath: "inset(0% 0% 0% 0%)" });
       }
 
+      const pinTarget =
+        isMobile && mobilePinRef?.current ? mobilePinRef.current : heroEl;
+
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: heroEl,
+          trigger: pinTarget,
           start: "top top",
           end: isMobile ? "+=220" : "+=170%",
-          pin: !isMobile,
-          pinSpacing: !isMobile,
+          pin: true,
+          pinSpacing: true,
           scrub: isMobile ? true : 0.4,
           anticipatePin: 1,
         },

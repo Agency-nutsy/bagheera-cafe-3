@@ -97,6 +97,7 @@ export default function HomePageClient() {
   const { isLoaded } = useAppLoaded();
   const [activeDish, setActiveDish] = useState(0);
   const heroRef = useRef<HTMLElement | null>(null);
+  const mobilePinRef = useRef<HTMLDivElement | null>(null);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -227,6 +228,7 @@ export default function HomePageClient() {
 
   return (
     <div className="relative bg-parchment text-[#252525] min-h-screen w-full max-w-full selection:bg-[#9A0500] selection:text-white overflow-x-clip">
+      <div ref={mobilePinRef} className="relative w-full">
       {/* ── 1. EDITORIAL POSTER HERO: WARM IVORY PARCHMENT + BURGUNDY ARCHED LOGO + TRIO ── */}
       <section
         ref={heroRef}
@@ -333,7 +335,7 @@ export default function HomePageClient() {
         </motion.div>
 
         {/* GSAP Final (#2 Evolved): Couture Burgundy Satin Ribbon 360° Wrap -> Marquee */}
-        <HeroGsapCoutureRibbon heroRef={heroRef} isLoaded={isLoaded} />
+        <HeroGsapCoutureRibbon heroRef={heroRef} mobilePinRef={mobilePinRef} isLoaded={isLoaded} />
 
         {/* Mobile-Only Editorial Tagline + CTA (Cleanly tucked under navbar, zero overlap with flute/heads) */}
         <motion.div
@@ -551,6 +553,7 @@ export default function HomePageClient() {
           </ScrollReveal>
         </div>
       </section>
+      </div>
 
       {/* ── 4. EDITORIAL INTERACTIVE MENU SPOTLIGHT ("BHOOK LAGI HAI?") ── */}
       <section className="pb-20 md:pb-28 bg-parchment relative overflow-hidden">
