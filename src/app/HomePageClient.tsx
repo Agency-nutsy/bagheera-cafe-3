@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, MapPin, Phone, Instagram, MessageCircle, ArrowUpRight } from "lucide-react";
@@ -9,6 +9,12 @@ import ScrollReveal from "@/components/ScrollReveal";
 import QuickBookingForm from "@/components/QuickBookingForm";
 import ReelCard from "@/components/ReelCard";
 import MobileMenuScroll from "@/components/MobileMenuScroll";
+import HeroVisualEditor, {
+  DEFAULT_DESKTOP_HERO,
+  DEFAULT_MOBILE_HERO,
+  type HeroEditState,
+  type HeroLayerKey,
+} from "@/components/HeroVisualEditor";
 import { HeroGsapCoutureRibbon } from "@/components/HeroGsapDemo";
 import { useAppLoaded } from "@/components/AppShell";
 import { BUSINESS_CONFIG } from "@/config/business";
@@ -118,6 +124,107 @@ export default function HomePageClient() {
     mouseY.set(0);
   };
 
+  // Hidden Visual Hero Editor (?edit=hero)
+  const [editMode, setEditMode] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [activeLayer, setActiveLayer] = useState<HeroLayerKey>("girls");
+  const [mobileTune, setMobileTune] = useState<HeroEditState>(DEFAULT_MOBILE_HERO);
+  const [desktopTune, setDesktopTune] = useState<HeroEditState>(DEFAULT_DESKTOP_HERO);
+  const dragRef = useRef<{
+    layer: HeroLayerKey;
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+  } | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("edit") === "hero") {
+      setEditMode(true);
+      try {
+        const m = localStorage.getItem("bagheera_hero_tune_mobile");
+        const d = localStorage.getItem("bagheera_hero_tune_desktop");
+        if (m) setMobileTune({ ...DEFAULT_MOBILE_HERO, ...JSON.parse(m) });
+        if (d) setDesktopTune({ ...DEFAULT_DESKTOP_HERO, ...JSON.parse(d) });
+      } catch {
+        // ignore storage errors
+      }
+    }
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const update = () => setIsMobileViewport(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const activeTune = isMobileViewport ? mobileTune : desktopTune;
+  const setActiveTune = (next: HeroEditState) => {
+    if (isMobileViewport) {
+      setMobileTune(next);
+      try {
+        localStorage.setItem("bagheera_hero_tune_mobile", JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+    } else {
+      setDesktopTune(next);
+      try {
+        localStorage.setItem("bagheera_hero_tune_desktop", JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+    }
+  };
+
+  const resetActiveTune = () => {
+    if (isMobileViewport) {
+      setMobileTune(DEFAULT_MOBILE_HERO);
+      localStorage.removeItem("bagheera_hero_tune_mobile");
+    } else {
+      setDesktopTune(DEFAULT_DESKTOP_HERO);
+      localStorage.removeItem("bagheera_hero_tune_desktop");
+    }
+  };
+
+  const startDrag = (layer: HeroLayerKey, e: React.PointerEvent) => {
+    if (!editMode) return;
+    e.stopPropagation();
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    setActiveLayer(layer);
+    const origX =
+      layer === "girls"
+        ? activeTune.girlsX
+        : layer === "logo"
+        ? activeTune.logoX
+        : activeTune.ctaX;
+    const origY =
+      layer === "girls"
+        ? activeTune.girlsY
+        : layer === "logo"
+        ? activeTune.logoY
+        : activeTune.ctaY;
+    dragRef.current = { layer, startX: e.clientX, startY: e.clientY, origX, origY };
+  };
+
+  const onDragMove = (e: React.PointerEvent) => {
+    if (!editMode || !dragRef.current) return;
+    const dx = Math.round(e.clientX - dragRef.current.startX);
+    const dy = Math.round(e.clientY - dragRef.current.startY);
+    const { layer, origX, origY } = dragRef.current;
+    if (layer === "girls") {
+      setActiveTune({ ...activeTune, girlsX: origX + dx, girlsY: origY + dy });
+    } else if (layer === "logo") {
+      setActiveTune({ ...activeTune, logoX: origX + dx, logoY: origY + dy });
+    } else if (layer === "cta") {
+      setActiveTune({ ...activeTune, ctaX: origX + dx, ctaY: origY + dy });
+    }
+  };
+
+  const endDrag = () => {
+    dragRef.current = null;
+  };
+
   return (
     <div className="relative bg-parchment text-[#252525] min-h-screen w-full max-w-full selection:bg-[#9A0500] selection:text-white overflow-x-clip">
       {/* ── 1. EDITORIAL POSTER HERO: WARM IVORY PARCHMENT + BURGUNDY ARCHED LOGO + TRIO ── */}
@@ -126,6 +233,11 @@ export default function HomePageClient() {
         aria-label="Hero showcase"
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={handleHeroMouseLeave}
+        style={
+          editMode
+            ? { height: `${activeTune.heroHeightSvh}svh` }
+            : undefined
+        }
         className="relative isolate w-full max-w-full h-[78svh] lg:h-[100svh] min-h-[540px] flex flex-col justify-end pt-16 md:pt-20 overflow-hidden bg-parchment"
       >
         {/* Parallax Confetti Layer (Far, behind logo & girls) */}
@@ -156,7 +268,22 @@ export default function HomePageClient() {
         {/* Centered Arched Bagheera Delhi Logo (Mobile: bigger, bolder, stretched wider & taller arch) */}
         <div
           data-hero-logo
-          className="absolute top-[24svh] sm:top-[23svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform"
+          onPointerDown={(e) => startDrag("logo", e)}
+          onPointerMove={onDragMove}
+          onPointerUp={endDrag}
+          style={
+            editMode
+              ? {
+                  transform: `translate(${activeTune.logoX}px, ${activeTune.logoY}px) scale(${activeTune.logoScale * activeTune.logoScaleX}, ${activeTune.logoScale * activeTune.logoScaleY})`,
+                  pointerEvents: "auto",
+                  cursor: "grab",
+                  touchAction: "none",
+                }
+              : undefined
+          }
+          className={`absolute top-[24svh] sm:top-[23svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform ${
+            editMode && activeLayer === "logo" ? "outline-2 outline-dashed outline-[#9A0500]" : ""
+          }`}
         >
           <motion.div
             initial={{ opacity: 0, y: -85 }}
@@ -213,7 +340,21 @@ export default function HomePageClient() {
           initial={{ opacity: 0, y: 12 }}
           animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: 0.55, delay: 0.42 }}
-          className="lg:hidden absolute top-[9.5svh] sm:top-[10.5svh] inset-x-0 z-30 flex flex-col items-center text-center px-6"
+          onPointerDown={(e) => startDrag("cta", e)}
+          onPointerMove={onDragMove}
+          onPointerUp={endDrag}
+          style={
+            editMode
+              ? {
+                  transform: `translate(${activeTune.ctaX}px, ${activeTune.ctaY}px) scale(${activeTune.ctaScale})`,
+                  cursor: "grab",
+                  touchAction: "none",
+                }
+              : undefined
+          }
+          className={`lg:hidden absolute top-[9.5svh] sm:top-[10.5svh] inset-x-0 z-30 flex flex-col items-center text-center px-6 ${
+            editMode && activeLayer === "cta" ? "outline-2 outline-dashed outline-[#9A0500]" : ""
+          }`}
         >
           <p className="font-display text-xs sm:text-sm font-semibold text-[#252525] leading-snug mb-2 whitespace-nowrap">
             Hudson Lane&apos;s go-to hangout spot.
@@ -230,7 +371,22 @@ export default function HomePageClient() {
         {/* Centerpiece: Glamorous Trio Cutout (Mobile: ~7% tucked behind marquee bar, stretched taller upward) */}
         <div
           data-hero-trio
-          className="absolute bottom-[4px] lg:bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end origin-bottom will-change-transform"
+          onPointerDown={(e) => startDrag("girls", e)}
+          onPointerMove={onDragMove}
+          onPointerUp={endDrag}
+          style={
+            editMode
+              ? {
+                  transform: `translate(${activeTune.girlsX}px, ${activeTune.girlsY}px) scale(${activeTune.girlsScale * activeTune.girlsScaleX}, ${activeTune.girlsScale * activeTune.girlsScaleY})`,
+                  pointerEvents: "auto",
+                  cursor: "grab",
+                  touchAction: "none",
+                }
+              : undefined
+          }
+          className={`absolute bottom-[4px] lg:bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end origin-bottom will-change-transform ${
+            editMode && activeLayer === "girls" ? "outline-2 outline-dashed outline-[#C9A24B]" : ""
+          }`}
         >
           <motion.div
             initial={{ opacity: 0, y: 110 }}
@@ -328,6 +484,18 @@ export default function HomePageClient() {
           </div>
         </div>
       </section>
+
+      {/* Visual Hero Tuner Overlay (?edit=hero only) */}
+      {editMode && (
+        <HeroVisualEditor
+          activeLayer={activeLayer}
+          setActiveLayer={setActiveLayer}
+          values={activeTune}
+          onChange={setActiveTune}
+          onReset={resetActiveTune}
+          modeLabel={isMobileViewport ? "Mobile" : "Desktop"}
+        />
+      )}
 
       {/* ── 2. HIGH-ENERGY MARQUEE TICKER (Desktop — mobile renders pinned inside hero floor) ── */}
       <div className="hidden lg:block bg-[#4A0808] text-[#F3EAD9] py-3.5 overflow-hidden border-y border-[#C9A24B]/25">
