@@ -120,26 +120,26 @@ const DESKTOP_SEGMENTS = {
   front2: buildCubicRibbon(D_F2_P0, D_F2_P1, D_F2_P2, D_F2_P3, 13.5, 2.2, true, false),
 };
 
-// ── MOBILE PORTRAIT PATHS (420 x 840) — Smooth turn at right girl's neck, clears faces ──
-const M_B1_P0: Pt = { x: 42, y: 245 };
-const M_B1_P1: Pt = { x: 165, y: 315 };
-const M_B1_P2: Pt = { x: 375, y: 430 };
-const M_B1_P3: Pt = { x: 365, y: 558 };
+// ── MOBILE PORTRAIT PATHS (420 x 840) — Smooth turn at right girl's neck, pours into marquee at y~785 ──
+const M_B1_P0: Pt = { x: 42, y: 295 };
+const M_B1_P1: Pt = { x: 165, y: 350 };
+const M_B1_P2: Pt = { x: 375, y: 445 };
+const M_B1_P3: Pt = { x: 365, y: 535 };
 
 const M_F1_P0: Pt = M_B1_P3;
 const M_F1_P1: Pt = continueTangent(M_B1_P2, M_B1_P3, 0.35);
-const M_F1_P2: Pt = { x: 110, y: 595 };
-const M_F1_P3: Pt = { x: 40, y: 632 };
+const M_F1_P2: Pt = { x: 110, y: 565 };
+const M_F1_P3: Pt = { x: 40, y: 605 };
 
 const M_B2_P0: Pt = M_F1_P3;
 const M_B2_P1: Pt = continueTangent(M_F1_P2, M_F1_P3, 0.55);
-const M_B2_P2: Pt = { x: 385, y: 650 };
-const M_B2_P3: Pt = { x: 374, y: 695 };
+const M_B2_P2: Pt = { x: 385, y: 625 };
+const M_B2_P3: Pt = { x: 374, y: 665 };
 
 const M_F2_P0: Pt = M_B2_P3;
 const M_F2_P1: Pt = continueTangent(M_B2_P2, M_B2_P3, 0.65);
-const M_F2_P2: Pt = { x: 265, y: 775 };
-const M_F2_P3: Pt = { x: 210, y: 846 };
+const M_F2_P2: Pt = { x: 265, y: 730 };
+const M_F2_P3: Pt = { x: 210, y: 790 };
 
 const MOBILE_SEGMENTS = {
   viewBox: "0 0 420 840",
@@ -217,9 +217,9 @@ export function HeroGsapCoutureRibbon({ heroRef, isLoaded = true }: HeroGsapDemo
         scrollTrigger: {
           trigger: heroEl,
           start: "top top",
-          end: isMobile ? "+=48%" : "+=170%",
-          pin: true,
-          pinSpacing: true,
+          end: isMobile ? "bottom top" : "+=170%",
+          pin: !isMobile,
+          pinSpacing: !isMobile,
           scrub: isMobile ? true : 0.4,
           anticipatePin: 1,
         },

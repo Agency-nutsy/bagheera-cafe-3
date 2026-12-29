@@ -365,7 +365,7 @@ export default function HomePageClient() {
       </div>
 
       {/* ── 3. BOLD EDITORIAL STATEMENT (WARM PARCHMENT) ── */}
-      <section className="py-20 md:py-28 bg-parchment">
+      <section className="pt-7 pb-16 md:py-28 bg-parchment">
         <div className="container">
           <ScrollReveal>
             <div className="max-w-4xl">
