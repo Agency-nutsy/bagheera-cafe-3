@@ -217,7 +217,7 @@ export function HeroGsapCoutureRibbon({ heroRef, isLoaded = true }: HeroGsapDemo
         scrollTrigger: {
           trigger: heroEl,
           start: "top top",
-          end: isMobile ? "bottom top" : "+=170%",
+          end: isMobile ? "+=220" : "+=170%",
           pin: !isMobile,
           pinSpacing: !isMobile,
           scrub: isMobile ? true : 0.4,
