@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -14,10 +14,6 @@ interface HeroGsapDemoProps {
 
 type Pt = { x: number; y: number };
 
-/**
- * Guarantees exact C1 tangent continuity between consecutive Bézier curves
- * so every turn follows real 3D silk-ribbon physics (zero kinks or corners).
- */
 function continueTangent(prevP2: Pt, joint: Pt, scale = 1): Pt {
   return {
     x: joint.x + (joint.x - prevP2.x) * scale,
@@ -25,11 +21,6 @@ function continueTangent(prevP2: Pt, joint: Pt, scale = 1): Pt {
   };
 }
 
-/**
- * Renders a cubic Bézier curve as a smooth variable-width solid silk ribbon:
- * - Broad across the flat front/back sweeps
- * - Pinches smoothly edge-on at the left & right wrap turns
- */
 function buildCubicRibbon(
   p0: Pt,
   p1: Pt,
@@ -39,7 +30,7 @@ function buildCubicRibbon(
   minWidth: number,
   taperStart = true,
   taperEnd = true,
-  steps = 64
+  steps = 56
 ): { fillPath: string; centerPath: string } {
   const upper: string[] = [];
   const lower: string[] = [];
@@ -96,46 +87,71 @@ function buildCubicRibbon(
   };
 }
 
-// ── Exact C1-Continuous 3D Physics Path (1440 x 900) ──
+// ── DESKTOP PATHS (1440 x 900) ──
+const D_B1_P0: Pt = { x: 265, y: 292 };
+const D_B1_P1: Pt = { x: 465, y: 205 };
+const D_B1_P2: Pt = { x: 960, y: 215 };
+const D_B1_P3: Pt = { x: 992, y: 318 };
 
-// 1. BACK_1: Left of raised arm -> arches smoothly behind heads -> right of laughing girl
-const B1_P0: Pt = { x: 265, y: 292 };
-const B1_P1: Pt = { x: 465, y: 205 };
-const B1_P2: Pt = { x: 960, y: 215 };
-const B1_P3: Pt = { x: 992, y: 318 };
+const D_F1_P0: Pt = D_B1_P3;
+const D_F1_P1: Pt = continueTangent(D_B1_P2, D_B1_P3, 0.88);
+const D_F1_P2: Pt = { x: 350, y: 460 };
+const D_F1_P3: Pt = { x: 318, y: 580 };
 
-// 2. FRONT_1: Exact tangent handoff -> sweeps smoothly across neck/chest -> wraps outside the golden bag
-const F1_P0: Pt = B1_P3;
-const F1_P1: Pt = continueTangent(B1_P2, B1_P3, 0.88);
-const F1_P2: Pt = { x: 350, y: 460 };
-const F1_P3: Pt = { x: 318, y: 580 };
+const D_B2_P0: Pt = D_F1_P3;
+const D_B2_P1: Pt = continueTangent(D_F1_P2, D_F1_P3, 0.85);
+const D_B2_P2: Pt = { x: 1095, y: 455 };
+const D_B2_P3: Pt = { x: 1072, y: 535 };
 
-// 3. BACK_2: Exact tangent handoff -> loops smoothly behind golden bag & all 3 girls -> exits right by her glass
-const B2_P0: Pt = F1_P3;
-const B2_P1: Pt = continueTangent(F1_P2, F1_P3, 0.85);
-const B2_P2: Pt = { x: 1095, y: 455 };
-const B2_P3: Pt = { x: 1072, y: 535 };
+const D_F2_P0: Pt = D_B2_P3;
+const D_F2_P1: Pt = continueTangent(D_B2_P2, D_B2_P3, 0.9);
+const D_F2_P2: Pt = { x: 870, y: 715 };
+const D_F2_P3: Pt = { x: 720, y: 908 };
 
-// 4. FRONT_2: Exact tangent handoff -> sweeps across right side of gold dress -> lands cleanly at bottom center (720, 908)
-const F2_P0: Pt = B2_P3;
-const F2_P1: Pt = continueTangent(B2_P2, B2_P3, 0.9);
-const F2_P2: Pt = { x: 870, y: 715 };
-const F2_P3: Pt = { x: 720, y: 908 };
+const DESKTOP_SEGMENTS = {
+  viewBox: "0 0 1440 900",
+  backMaskW: 36,
+  frontMaskW: 40,
+  back1: buildCubicRibbon(D_B1_P0, D_B1_P1, D_B1_P2, D_B1_P3, 12, 2.2, true, true),
+  front1: buildCubicRibbon(D_F1_P0, D_F1_P1, D_F1_P2, D_F1_P3, 13.5, 2.2, true, true),
+  back2: buildCubicRibbon(D_B2_P0, D_B2_P1, D_B2_P2, D_B2_P3, 12, 2.2, true, true),
+  front2: buildCubicRibbon(D_F2_P0, D_F2_P1, D_F2_P2, D_F2_P3, 13.5, 2.2, true, false),
+};
 
-const BACK_1 = buildCubicRibbon(B1_P0, B1_P1, B1_P2, B1_P3, 12, 2.2, true, true);
-const FRONT_1 = buildCubicRibbon(F1_P0, F1_P1, F1_P2, F1_P3, 13.5, 2.2, true, true);
-const BACK_2 = buildCubicRibbon(B2_P0, B2_P1, B2_P2, B2_P3, 12, 2.2, true, true);
-const FRONT_2 = buildCubicRibbon(F2_P0, F2_P1, F2_P2, F2_P3, 13.5, 2.2, true, false);
+// ── MOBILE PORTRAIT PATHS (420 x 840) — Stays 100% inside phone screen & below Explore Menu ──
+const M_B1_P0: Pt = { x: 46, y: 215 };
+const M_B1_P1: Pt = { x: 120, y: 390 };
+const M_B1_P2: Pt = { x: 355, y: 380 };
+const M_B1_P3: Pt = { x: 374, y: 455 };
 
-/**
- * GSAP Flowing Silk Ribbon (C1 Physics-Continuous, Ends at Exact Bottom Center):
- * - Solid uniform #4A0808 burgundy color
- * - Strips the arched BAGHEERA DELHI logo letter-by-letter left -> right
- * - Wraps behind heads -> across chest -> around golden bag -> behind trio ->
- *   sweeps forward smoothly into the exact bottom center where the marquee meets it.
- * - No artificial bottom fill bar — scrolling naturally reveals the real marquee.
- */
+const M_F1_P0: Pt = M_B1_P3;
+const M_F1_P1: Pt = continueTangent(M_B1_P2, M_B1_P3, 0.75);
+const M_F1_P2: Pt = { x: 65, y: 505 };
+const M_F1_P3: Pt = { x: 42, y: 590 };
+
+const M_B2_P0: Pt = M_F1_P3;
+const M_B2_P1: Pt = continueTangent(M_F1_P2, M_F1_P3, 0.75);
+const M_B2_P2: Pt = { x: 388, y: 565 };
+const M_B2_P3: Pt = { x: 376, y: 635 };
+
+const M_F2_P0: Pt = M_B2_P3;
+const M_F2_P1: Pt = continueTangent(M_B2_P2, M_B2_P3, 0.8);
+const M_F2_P2: Pt = { x: 270, y: 745 };
+const M_F2_P3: Pt = { x: 210, y: 846 };
+
+const MOBILE_SEGMENTS = {
+  viewBox: "0 0 420 840",
+  backMaskW: 20,
+  frontMaskW: 22,
+  back1: buildCubicRibbon(M_B1_P0, M_B1_P1, M_B1_P2, M_B1_P3, 7.5, 1.5, true, true),
+  front1: buildCubicRibbon(M_F1_P0, M_F1_P1, M_F1_P2, M_F1_P3, 8.5, 1.5, true, true),
+  back2: buildCubicRibbon(M_B2_P0, M_B2_P1, M_B2_P2, M_B2_P3, 7.5, 1.5, true, true),
+  front2: buildCubicRibbon(M_F2_P0, M_F2_P1, M_F2_P2, M_F2_P3, 8.5, 1.5, true, false),
+};
+
 export function HeroGsapCoutureRibbon({ heroRef, isLoaded = true }: HeroGsapDemoProps) {
+  const [isMobile, setIsMobile] = useState(false);
+
   const mBack1Ref = useRef<SVGPathElement | null>(null);
   const mFront1Ref = useRef<SVGPathElement | null>(null);
   const mBack2Ref = useRef<SVGPathElement | null>(null);
@@ -147,12 +163,20 @@ export function HeroGsapCoutureRibbon({ heroRef, isLoaded = true }: HeroGsapDemo
   const fFront2Ref = useRef<SVGPathElement | null>(null);
 
   useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
     if (!isLoaded) return;
     const t = setTimeout(() => {
       ScrollTrigger.refresh();
     }, 150);
     return () => clearTimeout(t);
-  }, [isLoaded]);
+  }, [isLoaded, isMobile]);
 
   useEffect(() => {
     const heroEl = heroRef.current;
@@ -170,125 +194,115 @@ export function HeroGsapCoutureRibbon({ heroRef, isLoaded = true }: HeroGsapDemo
     ];
     if (!heroEl || maskPaths.some((p) => !p)) return;
 
-    const mm = gsap.matchMedia();
+    const ctx = gsap.context(() => {
+      const logoWrap = heroEl.querySelector<HTMLElement>("[data-hero-logo]");
 
-    const buildTimeline = (endDistance: string) => {
-      const ctx = gsap.context(() => {
-        const logoWrap = heroEl.querySelector<HTMLElement>("[data-hero-logo]");
+      maskPaths.forEach((p) => {
+        if (!p) return;
+        const len = p.getTotalLength();
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+      });
 
-        maskPaths.forEach((p) => {
-          if (!p) return;
-          const len = p.getTotalLength();
-          gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-        });
+      fillPaths.forEach((f) => {
+        if (f) gsap.set(f, { opacity: 0 });
+      });
 
-        // Keep every ribbon segment 100% invisible until its exact draw phase begins
-        fillPaths.forEach((f) => {
-          if (f) gsap.set(f, { opacity: 0 });
-        });
+      if (logoWrap) {
+        gsap.set(logoWrap, { clipPath: "inset(0% 0% 0% 0%)" });
+      }
 
-        if (logoWrap) {
-          gsap.set(logoWrap, { clipPath: "inset(0% 0% 0% 0%)" });
-        }
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: heroEl,
+          start: "top top",
+          end: isMobile ? "+=95%" : "+=170%",
+          pin: true,
+          pinSpacing: true,
+          scrub: isMobile ? true : 0.4,
+          anticipatePin: 1,
+        },
+      });
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: heroEl,
-            start: "top top",
-            end: endDistance,
-            pin: true,
-            pinSpacing: true,
-            scrub: 0.4,
-            anticipatePin: 1,
+      const lens = maskPaths.map((p) => (p ? p.getTotalLength() : 0));
+
+      if (logoWrap) {
+        tl.to(
+          logoWrap,
+          {
+            clipPath: "inset(0% 0% 0% 100%)",
+            ease: "steps(13)",
+            duration: 0.56,
           },
-        });
-
-        const lens = maskPaths.map((p) => (p ? p.getTotalLength() : 0));
-
-        // Letter-by-letter unravel of the arched BAGHEERA DELHI logo
-        if (logoWrap) {
-          tl.to(
-            logoWrap,
-            {
-              clipPath: "inset(0% 0% 0% 100%)",
-              ease: "steps(13)",
-              duration: 0.56,
-            },
-            0
-          );
-        }
-
-        // ── Phase 1: DRAW ON (strictly gapless handoffs at 0.19, 0.36, 0.53, 0.70) ──
-        tl.set(fBack1Ref.current, { opacity: 1 }, 0.02);
-        tl.to(mBack1Ref.current, { strokeDashoffset: 0, ease: "none", duration: 0.17 }, 0.02);
-
-        tl.set(fFront1Ref.current, { opacity: 1 }, 0.19);
-        tl.to(mFront1Ref.current, { strokeDashoffset: 0, ease: "none", duration: 0.17 }, 0.19);
-
-        tl.set(fBack2Ref.current, { opacity: 1 }, 0.36);
-        tl.to(mBack2Ref.current, { strokeDashoffset: 0, ease: "none", duration: 0.17 }, 0.36);
-
-        tl.set(fFront2Ref.current, { opacity: 1 }, 0.53);
-        tl.to(mFront2Ref.current, { strokeDashoffset: 0, ease: "none", duration: 0.17 }, 0.53);
-
-        // ── Phase 2: DRAW OFF (strictly gapless tail-to-head chain: 0.42 → 0.565 → 0.71 → 0.855 → 1.00) ──
-        tl.to(
-          mBack1Ref.current,
-          { strokeDashoffset: -lens[0], ease: "none", duration: 0.145 },
-          0.42
+          0
         );
-        tl.set(fBack1Ref.current, { opacity: 0 }, 0.565);
+      }
 
-        tl.to(
-          mFront1Ref.current,
-          { strokeDashoffset: -lens[1], ease: "none", duration: 0.145 },
-          0.565
-        );
-        tl.set(fFront1Ref.current, { opacity: 0 }, 0.71);
+      // Phase 1: DRAW ON (gapless handoffs at 0.19, 0.36, 0.53, 0.70)
+      tl.set(fBack1Ref.current, { opacity: 1 }, 0.02);
+      tl.to(mBack1Ref.current, { strokeDashoffset: 0, ease: "none", duration: 0.17 }, 0.02);
 
-        tl.to(
-          mBack2Ref.current,
-          { strokeDashoffset: -lens[2], ease: "none", duration: 0.145 },
-          0.71
-        );
-        tl.set(fBack2Ref.current, { opacity: 0 }, 0.855);
+      tl.set(fFront1Ref.current, { opacity: 1 }, 0.19);
+      tl.to(mFront1Ref.current, { strokeDashoffset: 0, ease: "none", duration: 0.17 }, 0.19);
 
-        tl.to(
-          mFront2Ref.current,
-          { strokeDashoffset: -lens[3], ease: "none", duration: 0.145 },
-          0.855
-        );
-        tl.set(fFront2Ref.current, { opacity: 0 }, 1.0);
-      }, heroEl);
+      tl.set(fBack2Ref.current, { opacity: 1 }, 0.36);
+      tl.to(mBack2Ref.current, { strokeDashoffset: 0, ease: "none", duration: 0.17 }, 0.36);
 
-      return () => ctx.revert();
-    };
+      tl.set(fFront2Ref.current, { opacity: 1 }, 0.53);
+      tl.to(mFront2Ref.current, { strokeDashoffset: 0, ease: "none", duration: 0.17 }, 0.53);
 
-    // Desktop & Mobile both run the ribbon (shorter, snappier pin distance on phones)
-    mm.add("(min-width: 1024px)", () => buildTimeline("+=170%"));
-    mm.add("(max-width: 1023px)", () => buildTimeline("+=120%"));
+      // Phase 2: DRAW OFF (gapless tail-to-head chain: 0.42 → 0.565 → 0.71 → 0.855 → 1.00)
+      tl.to(
+        mBack1Ref.current,
+        { strokeDashoffset: -lens[0], ease: "none", duration: 0.145 },
+        0.42
+      );
+      tl.set(fBack1Ref.current, { opacity: 0 }, 0.565);
 
-    return () => mm.revert();
-  }, [heroRef]);
+      tl.to(
+        mFront1Ref.current,
+        { strokeDashoffset: -lens[1], ease: "none", duration: 0.145 },
+        0.565
+      );
+      tl.set(fFront1Ref.current, { opacity: 0 }, 0.71);
+
+      tl.to(
+        mBack2Ref.current,
+        { strokeDashoffset: -lens[2], ease: "none", duration: 0.145 },
+        0.71
+      );
+      tl.set(fBack2Ref.current, { opacity: 0 }, 0.855);
+
+      tl.to(
+        mFront2Ref.current,
+        { strokeDashoffset: -lens[3], ease: "none", duration: 0.145 },
+        0.855
+      );
+      tl.set(fFront2Ref.current, { opacity: 0 }, 1.0);
+    }, heroEl);
+
+    return () => ctx.revert();
+  }, [heroRef, isMobile]);
+
+  const seg = isMobile ? MOBILE_SEGMENTS : DESKTOP_SEGMENTS;
 
   return (
     <>
       {/* BACK LAYER (z-[14]): Behind the 3 girls */}
       <div className="pointer-events-none select-none absolute inset-0 z-[14] overflow-hidden">
         <svg
-          viewBox="0 0 1440 900"
+          viewBox={seg.viewBox}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="w-full h-full"
-          preserveAspectRatio="xMidYMid slice"
+          preserveAspectRatio={isMobile ? "xMidYMid meet" : "xMidYMid slice"}
         >
           <defs>
             <mask id="physMaskBack1">
               <path
                 ref={mBack1Ref}
-                d={BACK_1.centerPath}
+                d={seg.back1.centerPath}
                 stroke="white"
-                strokeWidth="36"
+                strokeWidth={seg.backMaskW}
                 strokeLinecap="butt"
                 fill="none"
               />
@@ -296,36 +310,36 @@ export function HeroGsapCoutureRibbon({ heroRef, isLoaded = true }: HeroGsapDemo
             <mask id="physMaskBack2">
               <path
                 ref={mBack2Ref}
-                d={BACK_2.centerPath}
+                d={seg.back2.centerPath}
                 stroke="white"
-                strokeWidth="36"
+                strokeWidth={seg.backMaskW}
                 strokeLinecap="butt"
                 fill="none"
               />
             </mask>
           </defs>
 
-          <path ref={fBack1Ref} d={BACK_1.fillPath} fill="#4A0808" mask="url(#physMaskBack1)" opacity="0" />
-          <path ref={fBack2Ref} d={BACK_2.fillPath} fill="#4A0808" mask="url(#physMaskBack2)" opacity="0" />
+          <path ref={fBack1Ref} d={seg.back1.fillPath} fill="#4A0808" mask="url(#physMaskBack1)" opacity="0" />
+          <path ref={fBack2Ref} d={seg.back2.fillPath} fill="#4A0808" mask="url(#physMaskBack2)" opacity="0" />
         </svg>
       </div>
 
       {/* FRONT LAYER (z-[23]): In front of the 3 girls */}
       <div className="pointer-events-none select-none absolute inset-0 z-[23] overflow-hidden">
         <svg
-          viewBox="0 0 1440 900"
+          viewBox={seg.viewBox}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="w-full h-full"
-          preserveAspectRatio="xMidYMid slice"
+          preserveAspectRatio={isMobile ? "xMidYMid meet" : "xMidYMid slice"}
         >
           <defs>
             <mask id="physMaskFront1">
               <path
                 ref={mFront1Ref}
-                d={FRONT_1.centerPath}
+                d={seg.front1.centerPath}
                 stroke="white"
-                strokeWidth="40"
+                strokeWidth={seg.frontMaskW}
                 strokeLinecap="butt"
                 fill="none"
               />
@@ -333,17 +347,17 @@ export function HeroGsapCoutureRibbon({ heroRef, isLoaded = true }: HeroGsapDemo
             <mask id="physMaskFront2">
               <path
                 ref={mFront2Ref}
-                d={FRONT_2.centerPath}
+                d={seg.front2.centerPath}
                 stroke="white"
-                strokeWidth="40"
+                strokeWidth={seg.frontMaskW}
                 strokeLinecap="butt"
                 fill="none"
               />
             </mask>
           </defs>
 
-          <path ref={fFront1Ref} d={FRONT_1.fillPath} fill="#4A0808" mask="url(#physMaskFront1)" opacity="0" />
-          <path ref={fFront2Ref} d={FRONT_2.fillPath} fill="#4A0808" mask="url(#physMaskFront2)" opacity="0" />
+          <path ref={fFront1Ref} d={seg.front1.fillPath} fill="#4A0808" mask="url(#physMaskFront1)" opacity="0" />
+          <path ref={fFront2Ref} d={seg.front2.fillPath} fill="#4A0808" mask="url(#physMaskFront2)" opacity="0" />
         </svg>
       </div>
     </>
