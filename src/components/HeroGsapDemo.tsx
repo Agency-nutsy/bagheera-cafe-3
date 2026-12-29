@@ -88,14 +88,16 @@ function buildCubicRibbon(
 }
 
 // ── DESKTOP PATHS (1440 x 900) ──
+// 1. BACK_1: Left of raised arm -> arches smoothly behind heads -> right girl's neck
 const D_B1_P0: Pt = { x: 265, y: 292 };
 const D_B1_P1: Pt = { x: 465, y: 205 };
-const D_B1_P2: Pt = { x: 960, y: 215 };
-const D_B1_P3: Pt = { x: 992, y: 318 };
+const D_B1_P2: Pt = { x: 965, y: 245 };
+const D_B1_P3: Pt = { x: 996, y: 368 };
 
+// 2. FRONT_1: Comes cleanly from right girl's neck -> sweeps across chest -> wraps outside golden bag
 const D_F1_P0: Pt = D_B1_P3;
-const D_F1_P1: Pt = continueTangent(D_B1_P2, D_B1_P3, 0.88);
-const D_F1_P2: Pt = { x: 350, y: 460 };
+const D_F1_P1: Pt = continueTangent(D_B1_P2, D_B1_P3, 0.85);
+const D_F1_P2: Pt = { x: 350, y: 468 };
 const D_F1_P3: Pt = { x: 318, y: 580 };
 
 const D_B2_P0: Pt = D_F1_P3;
@@ -118,25 +120,25 @@ const DESKTOP_SEGMENTS = {
   front2: buildCubicRibbon(D_F2_P0, D_F2_P1, D_F2_P2, D_F2_P3, 13.5, 2.2, true, false),
 };
 
-// ── MOBILE PORTRAIT PATHS (420 x 840) — Clears tagline/CTA & faces, wraps shoulders/dresses ──
-const M_B1_P0: Pt = { x: 42, y: 185 };
-const M_B1_P1: Pt = { x: 140, y: 245 };
-const M_B1_P2: Pt = { x: 360, y: 245 };
-const M_B1_P3: Pt = { x: 382, y: 395 };
+// ── MOBILE PORTRAIT PATHS (420 x 840) — Clears tagline/CTA & comes from right girl's neck ──
+const M_B1_P0: Pt = { x: 42, y: 175 };
+const M_B1_P1: Pt = { x: 140, y: 235 };
+const M_B1_P2: Pt = { x: 362, y: 270 };
+const M_B1_P3: Pt = { x: 372, y: 495 };
 
 const M_F1_P0: Pt = M_B1_P3;
-const M_F1_P1: Pt = continueTangent(M_B1_P2, M_B1_P3, 0.55);
-const M_F1_P2: Pt = { x: 75, y: 440 };
-const M_F1_P3: Pt = { x: 36, y: 545 };
+const M_F1_P1: Pt = continueTangent(M_B1_P2, M_B1_P3, 0.45);
+const M_F1_P2: Pt = { x: 75, y: 515 };
+const M_F1_P3: Pt = { x: 38, y: 590 };
 
 const M_B2_P0: Pt = M_F1_P3;
 const M_B2_P1: Pt = continueTangent(M_F1_P2, M_F1_P3, 0.65);
-const M_B2_P2: Pt = { x: 388, y: 565 };
-const M_B2_P3: Pt = { x: 380, y: 645 };
+const M_B2_P2: Pt = { x: 388, y: 605 };
+const M_B2_P3: Pt = { x: 378, y: 675 };
 
 const M_F2_P0: Pt = M_B2_P3;
 const M_F2_P1: Pt = continueTangent(M_B2_P2, M_B2_P3, 0.75);
-const M_F2_P2: Pt = { x: 275, y: 745 };
+const M_F2_P2: Pt = { x: 275, y: 765 };
 const M_F2_P3: Pt = { x: 210, y: 846 };
 
 const MOBILE_SEGMENTS = {

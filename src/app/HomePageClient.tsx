@@ -156,7 +156,7 @@ export default function HomePageClient() {
         {/* Centered Arched Bagheera Delhi Logo (Strictly z-[5], starts 0.3s sooner & slides 0.3s slower) */}
         <div
           data-hero-logo
-          className="absolute top-[15svh] sm:top-[18svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform"
+          className="absolute top-[13svh] sm:top-[17svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform"
         >
           <motion.div
             initial={{ opacity: 0, y: -85 }}
@@ -213,7 +213,7 @@ export default function HomePageClient() {
           initial={{ opacity: 0, y: 12 }}
           animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: 0.55, delay: 0.42 }}
-          className="lg:hidden absolute top-[35svh] sm:top-[37svh] inset-x-0 z-30 flex flex-col items-center text-center px-6"
+          className="lg:hidden absolute top-[32svh] sm:top-[35svh] inset-x-0 z-30 flex flex-col items-center text-center px-6"
         >
           <p className="font-display text-sm font-semibold text-[#252525] leading-snug mb-3.5 whitespace-nowrap">
             Hudson Lane&apos;s go-to hangout spot.
@@ -236,7 +236,7 @@ export default function HomePageClient() {
             initial={{ opacity: 0, y: 110 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 110 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-[138vw] sm:w-[104vw] lg:w-[78vw] max-w-[1320px] h-[68svh] sm:h-[78svh] lg:h-[calc(100svh-96px)] shrink-0"
+            className="relative w-[138vw] sm:w-[104vw] lg:w-[78vw] max-w-[1320px] h-[68svh] sm:h-[78svh] lg:h-[calc(100svh-96px)] shrink-0 origin-bottom scale-y-[1.3] lg:scale-y-100"
           >
             <Image
               src={heroTrioImg}
