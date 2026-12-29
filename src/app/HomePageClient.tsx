@@ -298,7 +298,7 @@ export default function HomePageClient() {
                 }
               : undefined
           }
-          className={`absolute top-[21svh] sm:top-[22svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform ${
+          className={`absolute top-[17.5svh] sm:top-[19svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform ${
             editMode && activeLayer === "logo" ? "outline-2 outline-dashed outline-[#9A0500]" : ""
           }`}
         >
@@ -310,7 +310,7 @@ export default function HomePageClient() {
           >
             <motion.div
               style={{ x: logoX, y: logoY }}
-              className="relative w-[96vw] sm:w-[98vw] lg:w-[102vw] max-w-[1580px] aspect-[3.2/1] scale-x-[1.44] scale-y-[2.42] sm:scale-y-[1.2] lg:scale-x-[1.12] lg:scale-y-100 origin-center"
+              className="relative w-[96vw] sm:w-[98vw] lg:w-[102vw] max-w-[1580px] aspect-[3.2/1] scale-x-[1.52] scale-y-[2.85] sm:scale-y-[1.2] lg:scale-x-[1.12] lg:scale-y-100 origin-center"
             >
               <Image
                 src={archedLogoImg}
