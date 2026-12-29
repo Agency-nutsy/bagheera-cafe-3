@@ -118,25 +118,25 @@ const DESKTOP_SEGMENTS = {
   front2: buildCubicRibbon(D_F2_P0, D_F2_P1, D_F2_P2, D_F2_P3, 13.5, 2.2, true, false),
 };
 
-// ── MOBILE PORTRAIT PATHS (420 x 840) — Stays 100% inside phone screen & below Explore Menu ──
-const M_B1_P0: Pt = { x: 46, y: 215 };
-const M_B1_P1: Pt = { x: 120, y: 390 };
-const M_B1_P2: Pt = { x: 355, y: 380 };
-const M_B1_P3: Pt = { x: 374, y: 455 };
+// ── MOBILE PORTRAIT PATHS (420 x 840) — Clears tagline/CTA & faces, wraps shoulders/dresses ──
+const M_B1_P0: Pt = { x: 42, y: 185 };
+const M_B1_P1: Pt = { x: 140, y: 245 };
+const M_B1_P2: Pt = { x: 360, y: 245 };
+const M_B1_P3: Pt = { x: 382, y: 395 };
 
 const M_F1_P0: Pt = M_B1_P3;
-const M_F1_P1: Pt = continueTangent(M_B1_P2, M_B1_P3, 0.75);
-const M_F1_P2: Pt = { x: 65, y: 505 };
-const M_F1_P3: Pt = { x: 42, y: 590 };
+const M_F1_P1: Pt = continueTangent(M_B1_P2, M_B1_P3, 0.55);
+const M_F1_P2: Pt = { x: 75, y: 440 };
+const M_F1_P3: Pt = { x: 36, y: 545 };
 
 const M_B2_P0: Pt = M_F1_P3;
-const M_B2_P1: Pt = continueTangent(M_F1_P2, M_F1_P3, 0.75);
+const M_B2_P1: Pt = continueTangent(M_F1_P2, M_F1_P3, 0.65);
 const M_B2_P2: Pt = { x: 388, y: 565 };
-const M_B2_P3: Pt = { x: 376, y: 635 };
+const M_B2_P3: Pt = { x: 380, y: 645 };
 
 const M_F2_P0: Pt = M_B2_P3;
-const M_F2_P1: Pt = continueTangent(M_B2_P2, M_B2_P3, 0.8);
-const M_F2_P2: Pt = { x: 270, y: 745 };
+const M_F2_P1: Pt = continueTangent(M_B2_P2, M_B2_P3, 0.75);
+const M_F2_P2: Pt = { x: 275, y: 745 };
 const M_F2_P3: Pt = { x: 210, y: 846 };
 
 const MOBILE_SEGMENTS = {
