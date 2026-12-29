@@ -21,7 +21,7 @@ export interface HeroEditState {
 }
 
 export const DEFAULT_MOBILE_HERO: HeroEditState = {
-  heroHeightSvh: 78,
+  heroHeightSvh: 75,
   logoX: 0,
   logoY: 0,
   logoScale: 1,

@@ -238,7 +238,7 @@ export default function HomePageClient() {
             ? { height: `${activeTune.heroHeightSvh}svh` }
             : undefined
         }
-        className="relative isolate w-full max-w-full h-[78svh] lg:h-[100svh] min-h-[540px] flex flex-col justify-end pt-16 md:pt-20 overflow-hidden bg-parchment"
+        className="relative isolate w-full max-w-full h-[75svh] lg:h-[100svh] min-h-[540px] flex flex-col justify-end pt-16 md:pt-20 overflow-hidden bg-parchment"
       >
         {/* Parallax Confetti Layer (Far, behind logo & girls) */}
         <motion.div
@@ -281,7 +281,7 @@ export default function HomePageClient() {
                 }
               : undefined
           }
-          className={`absolute top-[24svh] sm:top-[23svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform ${
+          className={`absolute top-[25.3svh] sm:top-[24svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform ${
             editMode && activeLayer === "logo" ? "outline-2 outline-dashed outline-[#9A0500]" : ""
           }`}
         >
@@ -293,7 +293,7 @@ export default function HomePageClient() {
           >
             <motion.div
               style={{ x: logoX, y: logoY }}
-              className="relative w-[96vw] sm:w-[98vw] lg:w-[102vw] max-w-[1580px] aspect-[3.2/1] scale-x-[1.06] scale-y-[1.6] sm:scale-y-[1.2] lg:scale-x-[1.12] lg:scale-y-100 origin-center"
+              className="relative w-[96vw] sm:w-[98vw] lg:w-[102vw] max-w-[1580px] aspect-[3.2/1] scale-x-[1.21] scale-y-[2] sm:scale-y-[1.2] lg:scale-x-[1.12] lg:scale-y-100 origin-center"
             >
               <Image
                 src={archedLogoImg}
@@ -384,7 +384,7 @@ export default function HomePageClient() {
                 }
               : undefined
           }
-          className={`absolute bottom-[4px] lg:bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end origin-bottom will-change-transform ${
+          className={`absolute bottom-[25px] lg:bottom-0 -translate-x-[4px] lg:translate-x-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end origin-bottom will-change-transform ${
             editMode && activeLayer === "girls" ? "outline-2 outline-dashed outline-[#C9A24B]" : ""
           }`}
         >
