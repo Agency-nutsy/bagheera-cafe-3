@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 interface HeroGsapDemoProps {
   heroRef: React.RefObject<HTMLElement | null>;
@@ -196,7 +197,8 @@ export function HeroGsapCoutureRibbon({ heroRef, isLoaded = true }: HeroGsapDemo
             start: "top top",
             end: endDistance,
             pin: true,
-            scrub: 0.65,
+            pinSpacing: true,
+            scrub: 0.4,
             anticipatePin: 1,
           },
         });

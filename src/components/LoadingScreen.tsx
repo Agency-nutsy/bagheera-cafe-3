@@ -7,11 +7,36 @@ import catAnimation from "@/assets/cat.json";
 
 import heroTrioImg from "@/assets/Glamorous Trio Party Cutout.png";
 import archedLogoImg from "@/assets/arched-logo-burgundy.png";
+import crispyStarterImg from "@/assets/optimized/crispy-starter-macro.webp";
+import pizzaImg from "@/assets/optimized/paneer-tikka-pizza-real.webp";
+import malaiPlatterImg from "@/assets/optimized/malai-platter.webp";
+import shakeImg from "@/assets/kitkat-shake.jpg";
+import terraceWideImg from "@/assets/optimized/terrace-wide.webp";
+import goldTableImg from "@/assets/optimized/gold-table-seating.webp";
+import cloudscapeNightImg from "@/assets/optimized/cloudscape-night.webp";
+import vibeNeonBarImg from "@/assets/vibe-neon-bar.jpg";
 
 // Safe Lottie import — handles both CJS (.default) and ESM exports
 const Lottie = (LottieLib as any).default ?? LottieLib;
 
-const heroPreloadImages = [heroTrioImg.src, archedLogoImg.src];
+const heroPreloadImages = [
+  heroTrioImg.src,
+  archedLogoImg.src,
+  crispyStarterImg.src,
+  pizzaImg.src,
+  malaiPlatterImg.src,
+  shakeImg.src,
+  terraceWideImg.src,
+  goldTableImg.src,
+  cloudscapeNightImg.src,
+  vibeNeonBarImg.src,
+];
+
+const heroPreloadVideos = [
+  "/videos/bagheera-vibe.webm",
+  "/videos/bagheera-festive.webm",
+  "/videos/bagheera-sheesha.webm",
+];
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -29,6 +54,9 @@ const LoadingScreen = ({ onComplete, preloadHero = true }: LoadingScreenProps) =
       heroPreloadImages.forEach((src) => {
         const img = new window.Image();
         img.src = src;
+      });
+      heroPreloadVideos.forEach((src) => {
+        fetch(src, { priority: "low" as RequestPriority }).catch(() => {});
       });
     }
 

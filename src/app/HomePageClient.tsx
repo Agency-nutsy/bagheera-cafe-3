@@ -119,14 +119,14 @@ export default function HomePageClient() {
   };
 
   return (
-    <div className="relative bg-[#252525] text-white min-h-screen w-full max-w-full selection:bg-[#9A0500] selection:text-white overflow-x-clip">
+    <div className="relative bg-parchment text-[#252525] min-h-screen w-full max-w-full selection:bg-[#9A0500] selection:text-white overflow-x-clip">
       {/* ── 1. EDITORIAL POSTER HERO: WARM IVORY PARCHMENT + BURGUNDY ARCHED LOGO + TRIO ── */}
       <section
         ref={heroRef}
         aria-label="Hero showcase"
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={handleHeroMouseLeave}
-        className="relative isolate w-full max-w-full h-[100dvh] max-h-[100dvh] lg:h-[100svh] lg:max-h-none min-h-[620px] flex flex-col justify-end pt-16 md:pt-20 overflow-hidden bg-parchment"
+        className="relative isolate w-full max-w-full h-[100svh] min-h-[620px] flex flex-col justify-end pt-16 md:pt-20 overflow-hidden bg-parchment"
       >
         {/* Parallax Confetti Layer (Far, behind logo & girls) */}
         <motion.div
