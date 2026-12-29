@@ -3,7 +3,7 @@
 import { useState, useCallback, createContext, useContext, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 const LoadingScreen = dynamic(() => import("@/components/LoadingScreen"), {
   ssr: false,
@@ -26,7 +26,6 @@ const AppShell = ({ children }: { children: React.ReactNode }) => {
     prevPathRef.current = pathname;
 
     if (pathname === "/") {
-      // Trigger loading screen when navigating back to "/" from another page
       if (prev !== "/") {
         setLoading(true);
       }
@@ -43,7 +42,19 @@ const AppShell = ({ children }: { children: React.ReactNode }) => {
     <LoadingContext.Provider value={{ isLoaded: !loading }}>
       <AnimatePresence>
         {loading && isHome && (
-          <LoadingScreen onComplete={handleLoadingComplete} preloadHero />
+          <motion.div
+            key="ssr-curtain"
+            className="fixed inset-0 z-[99998] bg-parchment pointer-events-none"
+            exit={{ y: "-100%" }}
+            transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+          />
+        )}
+        {loading && isHome && (
+          <LoadingScreen
+            key="lottie-loader"
+            onComplete={handleLoadingComplete}
+            preloadHero
+          />
         )}
       </AnimatePresence>
       <div>{children}</div>
