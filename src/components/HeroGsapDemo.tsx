@@ -184,7 +184,7 @@ export function HeroGsapCoutureRibbon({
   }, [isLoaded, isMobile]);
 
   useEffect(() => {
-    if (showRibbonHandles) return; // Pause scroll scrubbing while user is dragging handles
+    if (showRibbonHandles || isMobile) return; // Desktop-only GSAP ribbon unless editing handles
 
     const heroEl = heroRef.current;
     const maskPaths = [
@@ -292,6 +292,11 @@ export function HeroGsapCoutureRibbon({
 
     return () => ctx.revert();
   }, [heroRef, mobilePinRef, isMobile, seg, activePts.scrollEndPx, showRibbonHandles]);
+
+  // Mobile phones skip the GSAP ribbon completely for pure 60/120fps native scrolling
+  if (isMobile && !showRibbonHandles) {
+    return null;
+  }
 
   // Convert screen pointer coordinates into SVG viewBox coordinates
   const clientToSvg = (clientX: number, clientY: number): Pt | null => {
