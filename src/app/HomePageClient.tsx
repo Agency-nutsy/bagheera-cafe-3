@@ -113,6 +113,7 @@ export default function HomePageClient() {
   const confettiNearY = useTransform(smoothY, [-1, 1], [-22, 22]);
 
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (editMode) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
@@ -203,7 +204,7 @@ export default function HomePageClient() {
   };
 
   const startDrag = (layer: HeroLayerKey, e: React.PointerEvent) => {
-    if (!editMode) return;
+    if (!editMode || activeLayer === "ribbon") return;
     e.stopPropagation();
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     setActiveLayer(layer);
@@ -291,9 +292,9 @@ export default function HomePageClient() {
             editMode
               ? {
                   transform: `translate(${activeTune.logoX}px, ${activeTune.logoY}px) scale(${activeTune.logoScale * activeTune.logoScaleX}, ${activeTune.logoScale * activeTune.logoScaleY})`,
-                  pointerEvents: "auto",
-                  cursor: "grab",
-                  touchAction: "none",
+                  pointerEvents: activeLayer === "ribbon" ? "none" : "auto",
+                  cursor: activeLayer === "ribbon" ? "default" : "grab",
+                  touchAction: activeLayer === "ribbon" ? "auto" : "none",
                 }
               : undefined
           }
@@ -372,8 +373,9 @@ export default function HomePageClient() {
             editMode
               ? {
                   transform: `translate(${activeTune.ctaX}px, ${activeTune.ctaY}px) scale(${activeTune.ctaScale})`,
-                  cursor: "grab",
-                  touchAction: "none",
+                  pointerEvents: activeLayer === "ribbon" ? "none" : "auto",
+                  cursor: activeLayer === "ribbon" ? "default" : "grab",
+                  touchAction: activeLayer === "ribbon" ? "auto" : "none",
                 }
               : undefined
           }
@@ -403,9 +405,9 @@ export default function HomePageClient() {
             editMode
               ? {
                   transform: `translate(${activeTune.girlsX}px, ${activeTune.girlsY}px) scale(${activeTune.girlsScale * activeTune.girlsScaleX}, ${activeTune.girlsScale * activeTune.girlsScaleY})`,
-                  pointerEvents: "auto",
-                  cursor: "grab",
-                  touchAction: "none",
+                  pointerEvents: activeLayer === "ribbon" ? "none" : "auto",
+                  cursor: activeLayer === "ribbon" ? "default" : "grab",
+                  touchAction: activeLayer === "ribbon" ? "auto" : "none",
                 }
               : undefined
           }

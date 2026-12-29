@@ -420,11 +420,11 @@ export function HeroGsapCoutureRibbon({
 
       {/* INTERACTIVE RIBBON HANDLE OVERLAY (only when Ribbon tab is active in ?edit=hero) */}
       {showRibbonHandles && (
-        <div className="absolute inset-0 z-[40] pointer-events-none">
+        <div className="absolute inset-0 z-[40] touch-none">
           <svg
             ref={handleSvgRef}
             viewBox={seg.viewBox}
-            className="w-full h-full"
+            className="w-full h-full touch-none"
             preserveAspectRatio={isMobile ? "xMidYMid meet" : "xMidYMid slice"}
           >
             {HANDLE_LIST.map((h) => {
