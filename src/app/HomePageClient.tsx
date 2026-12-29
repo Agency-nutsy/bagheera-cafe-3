@@ -126,7 +126,7 @@ export default function HomePageClient() {
         aria-label="Hero showcase"
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={handleHeroMouseLeave}
-        className="relative isolate w-full max-w-full h-[calc(100svh-54px)] lg:h-[100svh] min-h-[560px] flex flex-col justify-end pt-16 md:pt-20 overflow-hidden bg-parchment"
+        className="relative isolate w-full max-w-full h-[78svh] lg:h-[100svh] min-h-[540px] flex flex-col justify-end pt-16 md:pt-20 overflow-hidden bg-parchment"
       >
         {/* Parallax Confetti Layer (Far, behind logo & girls) */}
         <motion.div
@@ -153,10 +153,10 @@ export default function HomePageClient() {
             ))}
         </motion.div>
 
-        {/* Centered Arched Bagheera Delhi Logo (Strictly z-[5], starts 0.3s sooner & slides 0.3s slower) */}
+        {/* Centered Arched Bagheera Delhi Logo (Bottom ~20% tucked behind girls' heads on mobile) */}
         <div
           data-hero-logo
-          className="absolute top-[25svh] sm:top-[24svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform"
+          className="absolute top-[23.8svh] sm:top-[23.5svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform"
         >
           <motion.div
             initial={{ opacity: 0, y: -85 }}
@@ -213,9 +213,9 @@ export default function HomePageClient() {
           initial={{ opacity: 0, y: 12 }}
           animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: 0.55, delay: 0.42 }}
-          className="lg:hidden absolute top-[10.5svh] sm:top-[11svh] inset-x-0 z-30 flex flex-col items-center text-center px-6"
+          className="lg:hidden absolute top-[9.5svh] sm:top-[10.5svh] inset-x-0 z-30 flex flex-col items-center text-center px-6"
         >
-          <p className="font-display text-xs sm:text-sm font-semibold text-[#252525] leading-snug mb-2.5 whitespace-nowrap">
+          <p className="font-display text-xs sm:text-sm font-semibold text-[#252525] leading-snug mb-2 whitespace-nowrap">
             Hudson Lane&apos;s go-to hangout spot.
           </p>
           <Link
@@ -227,16 +227,16 @@ export default function HomePageClient() {
           </Link>
         </motion.div>
 
-        {/* Centerpiece: Glamorous Trio Cutout (Grounded on marquee floor, naturally overlaps bottom ~22% of logo) */}
+        {/* Centerpiece: Glamorous Trio Cutout (Grounded flush on mobile marquee floor, heads cover bottom ~20% of logo) */}
         <div
           data-hero-trio
-          className="absolute bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end origin-bottom will-change-transform"
+          className="absolute bottom-[42px] lg:bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end origin-bottom will-change-transform"
         >
           <motion.div
             initial={{ opacity: 0, y: 110 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 110 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-[134vw] sm:w-[104vw] lg:w-[78vw] max-w-[1320px] h-[62svh] sm:h-[72svh] lg:h-[calc(100svh-96px)] shrink-0 origin-bottom scale-y-[1.18] lg:scale-y-100"
+            className="relative w-[132vw] sm:w-[104vw] lg:w-[78vw] max-w-[1320px] h-[48svh] sm:h-[60svh] lg:h-[calc(100svh-96px)] shrink-0 origin-bottom scale-y-[1.12] lg:scale-y-100"
           >
             <Image
               src={heroTrioImg}
@@ -244,9 +244,44 @@ export default function HomePageClient() {
               fill
               priority
               className="object-contain object-bottom"
-              sizes="(max-width: 768px) 134vw, 78vw"
+              sizes="(max-width: 768px) 132vw, 78vw"
             />
           </motion.div>
+        </div>
+
+        {/* Mobile Marquee Floor (Pinned inside hero bottom at ~75% of screen so girls stand flush on it) */}
+        <div className="lg:hidden absolute bottom-0 inset-x-0 z-30 bg-[#4A0808] text-[#F3EAD9] py-3 overflow-hidden border-y border-[#C9A24B]/25">
+          <div className="flex w-max whitespace-nowrap animate-marquee">
+            {[...Array(2)].map((_, loopIdx) => (
+              <div
+                key={loopIdx}
+                className="flex items-center gap-8 px-4 font-display text-xs font-semibold tracking-[0.2em] uppercase shrink-0"
+              >
+                <span>Main Characters Only. Extras Wait Outside.</span>
+                <span className="text-[#C9A24B]">✦</span>
+                <span>Your Ex Wishes They Got Invited</span>
+                <span className="text-[#C9A24B]">✦</span>
+                <span>Bunked Lectures &amp; Birthday Scenes</span>
+                <span className="text-[#C9A24B]">✦</span>
+                <span>Not A Café. A Crime Scene Of Calories.</span>
+                <span className="text-[#C9A24B]">✦</span>
+                <span>Hudson Lane&apos;s OG Hangout Spot</span>
+                <span className="text-[#C9A24B]">✦</span>
+                <span>Our Playlist Has Better Taste Than Your Crush</span>
+                <span className="text-[#C9A24B]">✦</span>
+                <span>Warning: Attendance Drops After One Visit</span>
+                <span className="text-[#C9A24B]">✦</span>
+                <span>Live DJ &amp; Party Nights</span>
+                <span className="text-[#C9A24B]">✦</span>
+                <span>Gossip Hits Harder Over Our Fries</span>
+                <span className="text-[#C9A24B]">✦</span>
+                <span>The Group Chat Finally Made It Here</span>
+                <span className="text-[#C9A24B]">✦</span>
+                <span>Open Till 1 AM — Sleep Is Optional.</span>
+                <span className="text-[#C9A24B]">✦</span>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Bottom Corner Callouts (Desktop only for left CTA so mobile stays ultra-clean) */}
@@ -294,8 +329,8 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      {/* ── 2. HIGH-ENERGY MARQUEE TICKER ── */}
-      <div className="bg-[#4A0808] text-[#F3EAD9] py-3.5 overflow-hidden border-y border-[#C9A24B]/25">
+      {/* ── 2. HIGH-ENERGY MARQUEE TICKER (Desktop — mobile renders pinned inside hero floor) ── */}
+      <div className="hidden lg:block bg-[#4A0808] text-[#F3EAD9] py-3.5 overflow-hidden border-y border-[#C9A24B]/25">
         <div className="flex w-max whitespace-nowrap animate-marquee">
           {[...Array(2)].map((_, loopIdx) => (
             <div
