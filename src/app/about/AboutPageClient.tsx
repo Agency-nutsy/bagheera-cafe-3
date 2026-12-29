@@ -1,153 +1,215 @@
 "use client";
 
-import { Heart, Award, Users, Music } from "lucide-react";
-import ScrollReveal from "@/components/ScrollReveal";
-import LottieLib from "lottie-react";
+import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, MessageCircle } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
+import BurgundyWaveSection from "@/components/BurgundyWaveSection";
+import ReelCard from "@/components/ReelCard";
 import { BUSINESS_CONFIG } from "@/config/business";
 
-import earthAnimation from "@/assets/earth.json";
-import grassImg from "@/assets/grass.png";
-import gallery1 from "@/assets/full.webp";
-import gallery2 from "@/assets/pizza (3).webp";
-import heroImage from "@/assets/vibe 2.webp";
+import terraceWideImg from "@/assets/optimized/terrace-wide.webp";
+import platterComboImg from "@/assets/optimized/starter-platter-combo.webp";
+import goldTableImg from "@/assets/optimized/gold-table-seating.webp";
+import vibeNeonBarImg from "@/assets/vibe-neon-bar.jpg";
+import pizzaRealImg from "@/assets/optimized/paneer-tikka-pizza-real.webp";
+import cloudscapeNightImg from "@/assets/optimized/cloudscape-night.webp";
 
-const Lottie = (LottieLib as any).default ?? LottieLib;
-
-const values = [
-  { icon: Heart, title: "Passion for Flavor", desc: "Our chefs blend authentic North Indian spices with global techniques to create a menu that is as bold as it is refined." },
-  { icon: Award, title: "Premium Experience", desc: "From the Jungle-themed decor to our signature mocktails, we obsess over every detail of your night out." },
-  { icon: Users, title: "The Heart of Hudson", desc: "We are proud to be the premier destination for North Campus students and families to celebrate life's moments." },
-  { icon: Music, title: "Vibrant Atmosphere", desc: "Live music, curated DJ sets, and an electric energy—at Bagheera, the vibe is always alive." },
+const pillars = [
+  {
+    num: "01",
+    tag: "Hatke Energy",
+    title: "Zero Boring Vibes",
+    desc: "Normal cafés mein bas coffee milti hai. Yahan aate hi lighting, music aur crowd sab kuch next-level lagta hai.",
+    bg: "bg-[#4A0808] text-white",
+    tagStyle: "bg-[#C9A24B] text-[#252525]",
+    numColor: "text-[#C9A24B]/30",
+    img: null,
+  },
+  {
+    num: "02",
+    tag: "Full Pet Pooja",
+    title: "Desi + Global Kitchen",
+    desc: "Crispy starters, tandoori momos, loaded pizzas aur thick shakes — har order table pe hit hota hai.",
+    bg: "bg-[#FAF5EB] text-[#252525]",
+    tagStyle: "bg-[#9A0500] text-white",
+    numColor: "text-[#4A0808]/15",
+    img: pizzaRealImg,
+  },
+  {
+    num: "03",
+    tag: "11 AM – 1 AM",
+    title: "Campus To Party Mode",
+    desc: "Subah lecture bunk ke baad chill hangout, aur raat hote hi full DJ beats pe birthday & farewell bash.",
+    bg: "bg-[#9A0500] text-white",
+    tagStyle: "bg-white text-[#9A0500]",
+    numColor: "text-white/20",
+    img: null,
+  },
+  {
+    num: "04",
+    tag: "3rd Floor • 2529",
+    title: "Hudson Lane's OG Adda",
+    desc: "North Campus ka favourite hangout spot jahan squad ke saath time kab nikal jaata hai pata hi nahi chalta.",
+    bg: "bg-[#252525] text-white",
+    tagStyle: "bg-[#9A0500] text-white",
+    numColor: "text-white/15",
+    img: cloudscapeNightImg,
+  },
 ];
 
 export default function AboutPageClient() {
   return (
-    <div className="relative pt-20 md:pt-28 pb-12 md:pb-20 bg-[#0A0F0D] text-[#FDF5E6] min-h-screen">
-      <div
-        className="fixed inset-0 z-0 pointer-events-none opacity-[0.15]"
-        style={{
-          backgroundImage: `url(${grassImg.src})`,
-          backgroundRepeat: "repeat",
-          backgroundSize: "300px",
-          filter: "sepia(100%) hue-rotate(45deg) saturate(250%) brightness(70%)",
-        }}
-      />
-
-      <style>{`
-        @keyframes revolveEarthMobile {
-          0% { top: -25px; left: -25px; }
-          10% { top: -25px; left: calc(100% - 25px); }
-          50% { top: calc(100% - 25px); left: calc(100% - 25px); }
-          60% { top: calc(100% - 25px); left: -25px; }
-          100% { top: -25px; left: -25px; }
-        }
-        @keyframes revolveEarthDesktop {
-          0% { top: -25px; left: -25px; }
-          25% { top: -25px; left: calc(100% - 25px); }
-          50% { top: calc(100% - 25px); left: calc(100% - 25px); }
-          75% { top: calc(100% - 25px); left: -25px; }
-          100% { top: -25px; left: -25px; }
-        }
-        .revolving-earth {
-          position: absolute; z-index: 30; pointer-events: none;
-          width: 50px; height: 50px;
-          animation: revolveEarthMobile 35s linear infinite;
-        }
-        @media (min-width: 640px) {
-          .revolving-earth { animation: revolveEarthDesktop 40s linear infinite; }
-        }
-      `}</style>
-
-      <div className="container relative z-10">
-        <ScrollReveal>
-          <div className="text-center mb-16">
-            <span className="text-[#F3D06B] text-sm font-semibold tracking-widest uppercase">About Us</span>
-            <h1 className="text-3xl md:text-5xl font-display font-bold mt-2 text-[#FDF5E6]">The Legend of Bagheera</h1>
-            <p className="text-[#FDF5E6]/70 mt-3 max-w-md mx-auto">Where the wild meets the sophisticated in North Delhi.</p>
-            <div className="section-divider max-w-xs mx-auto mt-6 bg-[#F3D06B]/20" />
+    <div className="relative pt-24 md:pt-32 bg-parchment text-[#252525] min-h-screen overflow-x-hidden">
+      {/* ── EDITORIAL SPLIT HERO ── */}
+      <section className="container pb-14 md:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6">
+            <ScrollReveal>
+              <p className="font-serif italic text-xl md:text-2xl text-[#4A0808]/85 mb-2">
+                About Bagheera Delhi
+              </p>
+              <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-[#252525] tracking-[-0.03em] leading-[1.03] mb-6">
+                Hudson Lane Ka Sabse{" "}
+                <span className="text-[#9A0500]">Hatke</span> Adda.
+              </h1>
+              <p className="text-[#252525]/75 text-base sm:text-lg leading-relaxed mb-5">
+                <strong className="text-[#4A0808]">{BUSINESS_CONFIG.name}</strong> was built for people tired of predictable cafés. Nestled on the 3rd floor at 2529 Hudson Lane, it&apos;s where North Campus squads show up for crazy food, loud laughs, and late-night party scenes.
+              </p>
+              <p className="text-[#252525]/70 text-sm sm:text-base leading-relaxed mb-8">
+                Whether you&apos;re pulling up after a hectic lecture or throwing a full-blown birthday bash — Bagheera flips effortlessly from chill hangout to party mode.
+              </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  href="/menu"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#9A0500] hover:bg-[#4A0808] text-white px-7 py-3.5 text-xs font-bold uppercase tracking-wider transition-all shadow-[0_8px_22px_rgba(154,5,0,0.28)]"
+                >
+                  Explore Menu <ArrowRight size={15} />
+                </Link>
+                <Link
+                  href="/gallery"
+                  className="text-xs font-bold uppercase tracking-widest text-[#4A0808] border-b-2 border-[#4A0808]/30 hover:border-[#9A0500] pb-1 transition-colors"
+                >
+                  See The Vibe
+                </Link>
+              </div>
+            </ScrollReveal>
           </div>
-        </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center mb-16 md:mb-24 max-w-5xl mx-auto">
-          <ScrollReveal direction="left">
-            <div className="relative">
-              <Image
-                src={gallery1}
-                alt="Bagheera Lounge Interior"
-                className="rounded-2xl w-full h-56 md:h-80 object-cover shadow-xl"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              <Image
-                src={gallery2}
-                alt="Bagheera Signature Pizza in Hudson Lane"
-                className="absolute -bottom-6 -right-4 w-28 h-28 md:w-40 md:h-40 object-cover rounded-2xl border-4 border-[#0A0F0D] shadow-2xl hidden md:block"
-                width={160}
-                height={160}
-              />
-            </div>
-          </ScrollReveal>
-          <ScrollReveal direction="right">
-            <div className="space-y-4 md:space-y-5 text-[#FDF5E6]/70 leading-relaxed text-sm md:text-base text-justify">
-              <p>
-                {BUSINESS_CONFIG.name} was established with a singular vision: to bring a premium, themed lounge
-                experience to the heart of GTB Nagar. Nestled in the bustling lanes of Hudson Lane, we&apos;ve created
-                a &quot;Jungle-Luxe&quot; escape where nature-inspired aesthetics meet modern luxury.
-              </p>
-              <p>
-                Whether you are here for our legendary Moradabadi Yakhni Biryani or our signature &quot;Bagheera
-                Sangriya,&quot; our kitchen serves a multicuisine spread that caters to every craving. We pride
-                ourselves on being more than just a lounge; we are a community hub known for vibrant flavors, live
-                music, and the warmest hospitality in North Campus.
-              </p>
-              <p className="font-medium text-[#F3D06B]">
-                At {BUSINESS_CONFIG.name.split(" ")[0]}, every visit is an adventure—a perfect blend of gourmet dining and an electric nightlife experience.
-              </p>
-            </div>
-          </ScrollReveal>
+          {/* Asymmetric Dual Photo Stage */}
+          <div className="lg:col-span-6">
+            <ScrollReveal direction="right">
+              <div className="relative pb-10 sm:pb-12">
+                <div className="relative h-72 sm:h-96 md:h-[420px] rounded-[2rem] overflow-hidden border border-[#4A0808]/15 shadow-[0_24px_60px_rgba(74,8,8,0.16)]">
+                  <Image
+                    src={vibeNeonBarImg}
+                    alt="Bagheera Delhi Neon Lounge"
+                    fill
+                    priority
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                </div>
+                <div className="absolute -bottom-2 right-4 sm:right-6 w-40 h-40 sm:w-52 sm:h-48 rounded-2xl overflow-hidden border-4 border-[#F3EAD9] shadow-2xl">
+                  <Image
+                    src={platterComboImg}
+                    alt="Bagheera Signature Platters"
+                    fill
+                    className="object-cover"
+                    sizes="210px"
+                  />
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
         </div>
+      </section>
 
-        {/* Full-width image */}
-        <ScrollReveal>
-          <div className="relative rounded-2xl overflow-hidden mb-16 md:mb-24 h-48 md:h-80 max-w-5xl mx-auto border border-[#FDF5E6]/10 shadow-2xl">
-            <Image src={heroImage} alt="Bagheera Lounge Vibe" fill className="object-cover" sizes="100vw" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0A0F0D]/95 to-transparent flex items-center">
-              <div className="p-6 md:p-12 max-w-md">
-                <h2 className="text-xl md:text-3xl font-display font-bold text-[#FDF5E6] mb-2 uppercase">Unleash the Vibe</h2>
-                <p className="text-[#FDF5E6]/80 text-sm leading-relaxed">From chill afternoons to electric late-nights, Bagheera is the ultimate spot to unleash your wild side.</p>
+      {/* ── FULL-SCREEN 4-PILLAR EDITORIAL SHOWCASE (EDGE-TO-EDGE) ── */}
+      <section className="w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+          {pillars.map((p) => (
+            <div
+              key={p.num}
+              className={`relative min-h-[360px] md:min-h-[440px] p-8 sm:p-10 flex flex-col justify-between overflow-hidden ${p.bg}`}
+            >
+              {p.img && (
+                <>
+                  <Image
+                    src={p.img}
+                    alt={p.title}
+                    fill
+                    className="object-cover opacity-20"
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
+                </>
+              )}
+
+              <div className="relative z-10 flex items-start justify-between gap-3">
+                <span
+                  className={`inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full ${p.tagStyle}`}
+                >
+                  {p.tag}
+                </span>
+                <span className={`font-poster font-black text-6xl leading-none ${p.numColor}`}>
+                  {p.num}
+                </span>
+              </div>
+
+              <div className="relative z-10 mt-12">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight mb-3 text-inherit">
+                  {p.title}
+                </h2>
+                <p className="text-sm leading-relaxed opacity-85">
+                  {p.desc}
+                </p>
               </div>
             </div>
-          </div>
-        </ScrollReveal>
+          ))}
+        </div>
+      </section>
 
-        {/* Values */}
-        <ScrollReveal>
-          <div className="text-center mb-12">
-            <span className="text-[#F3D06B] text-sm font-semibold tracking-widest uppercase">Our Values</span>
-            <h2 className="text-2xl md:text-4xl font-display font-bold mt-2 text-[#FDF5E6] uppercase">Why Step Into The Jungle?</h2>
-            <div className="section-divider max-w-xs mx-auto mt-4 bg-[#F3D06B]/20" />
-          </div>
-        </ScrollReveal>
-
-        <div className="relative max-w-4xl mx-auto">
-          <div className="revolving-earth">
-            <Lottie animationData={earthAnimation} loop={true} />
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 relative z-10">
-            {values.map((v, i) => (
-              <ScrollReveal key={v.title} delay={i * 0.1}>
-                <div className="p-6 md:p-8 rounded-2xl bg-[#0D1C15] border border-[#FDF5E6]/10 card-hover group transition-all duration-300 hover:shadow-[0_8px_30px_rgba(243,208,107,0.1)]">
-                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-[#F3D06B]/10 flex items-center justify-center mb-4 md:mb-5 group-hover:bg-[#F3D06B]/20 transition-colors">
-                    <v.icon size={24} className="text-[#F3D06B]" />
-                  </div>
-                  <h3 className="font-display font-bold text-[#FDF5E6] text-base md:text-lg mb-2">{v.title}</h3>
-                  <p className="text-sm text-[#FDF5E6]/60 leading-relaxed">{v.desc}</p>
+      {/* ── WAVY DARK BURGUNDY VENUE & REEL SECTION ── */}
+      <BurgundyWaveSection>
+        <div className="container max-w-5xl">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-7">
+              <span className="inline-block -rotate-2 bg-white text-[#9A0500] font-bold text-[11px] uppercase tracking-widest px-3.5 py-1 rounded-full mb-4 shadow-md">
+                Since Day One
+              </span>
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-white leading-[1.06] tracking-[-0.025em] mb-4">
+                College Se Weekend Party Tak.
+              </h2>
+              <p className="text-[#F3EAD9]/80 text-sm sm:text-base leading-relaxed mb-6">
+                North Campus ka squad ho ya Friday night party gang — Bagheera was made to be louder, bolder, and tastier than every regular café on Hudson Lane.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={BUSINESS_CONFIG.contact.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-white text-[#252525] hover:bg-[#9A0500] hover:text-white px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition-all shadow-xl"
+                >
+                  <MessageCircle size={18} />
+                  Plan Your Night
+                </a>
+                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-white/25 hidden sm:block">
+                  <Image src={terraceWideImg} alt="Terrace" fill className="object-cover" />
                 </div>
-              </ScrollReveal>
-            ))}
+              </div>
+            </div>
+            <div className="md:col-span-5 max-w-[300px] mx-auto w-full">
+              <ReelCard
+                src="/videos/bagheera-vibe.webm"
+                tag="Venue Tour"
+                title="Inside Bagheera Delhi"
+                poster={goldTableImg.src}
+              />
+            </div>
           </div>
         </div>
-      </div>
+      </BurgundyWaveSection>
     </div>
   );
 }

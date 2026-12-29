@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import LottieLib from "lottie-react";
-import hangingPotAnimation from "@/assets/hanging_pot.json";
-import grassImg from "@/assets/grass.png";
-import catAnimation from "@/assets/cat.json";
-
-const Lottie = (LottieLib as any).default ?? LottieLib;
+import Image from "next/image";
+import BurgundyWaveSection from "@/components/BurgundyWaveSection";
+import pizzaRealImg from "@/assets/optimized/paneer-tikka-pizza-real.webp";
+import crispyMacroImg from "@/assets/optimized/crispy-starter-macro.webp";
+import malaiPlatterImg from "@/assets/optimized/malai-platter.webp";
+import platterComboImg from "@/assets/optimized/starter-platter-combo.webp";
 
 type MenuItem = {
   name: string;
@@ -431,77 +431,23 @@ export default function MenuPageClient() {
   };
 
   return (
-    <div
-      className="pt-[64px] md:pt-[80px] pb-12 md:pb-20 min-h-screen select-none relative bg-[#0A0F0D]"
-      style={{ backgroundImage: "radial-gradient(circle at 50% 40%, #0D1C15 0%, #0A0F0D 100%)" }}
-    >
-      {/* 🌿 GRASS BACKGROUND */}
-      <div
-        className="fixed inset-0 z-0 pointer-events-none opacity-[0.15]"
-        style={{
-          backgroundImage: `url(${grassImg.src})`,
-          backgroundRepeat: "repeat",
-          backgroundSize: "300px",
-          filter: "sepia(100%) hue-rotate(45deg) saturate(250%) brightness(70%)",
-        }}
-      />
-
-      <style>{`
-        @keyframes pantherRunMobile {
-          0%      { top: -35px; left: -35px; transform: rotate(0deg); }
-          19.9%   { top: -35px; left: calc(100% - 35px); transform: rotate(0deg); }
-          20%     { top: -35px; left: calc(100% - 35px); transform: rotate(90deg); }
-          49.9%   { top: calc(100% - 35px); left: calc(100% - 35px); transform: rotate(90deg); }
-          50%     { top: calc(100% - 35px); left: calc(100% - 35px); transform: rotate(180deg); }
-          69.9%   { top: calc(100% - 35px); left: -35px; transform: rotate(180deg); }
-          70%     { top: calc(100% - 35px); left: -35px; transform: rotate(270deg); }
-          99.9%   { top: -35px; left: -35px; transform: rotate(270deg); }
-          100%    { top: -35px; left: -35px; transform: rotate(0deg); }
-        }
-        @keyframes pantherRunDesktop {
-          0%      { top: -35px; left: -35px; transform: rotate(0deg); }
-          34.9%   { top: -35px; left: calc(100% - 35px); transform: rotate(0deg); }
-          35%     { top: -35px; left: calc(100% - 35px); transform: rotate(90deg); }
-          49.9%   { top: calc(100% - 35px); left: calc(100% - 35px); transform: rotate(90deg); }
-          50%     { top: calc(100% - 35px); left: calc(100% - 35px); transform: rotate(180deg); }
-          84.9%   { top: calc(100% - 35px); left: -35px; transform: rotate(180deg); }
-          85%     { top: calc(100% - 35px); left: -35px; transform: rotate(270deg); }
-          99.9%   { top: -35px; left: -35px; transform: rotate(270deg); }
-          100%    { top: -35px; left: -35px; transform: rotate(0deg); }
-        }
-        .revolving-panther {
-          position: absolute; z-index: 30; pointer-events: none;
-          width: 70px; height: 70px;
-          animation: pantherRunMobile 30s linear infinite;
-          filter: drop-shadow(0 0 12px rgba(243,208,107,0.8)) sepia(100%) saturate(300%) hue-rotate(5deg) brightness(1.3);
-        }
-        @media (min-width: 768px) {
-          .revolving-panther { animation: pantherRunDesktop 40s linear infinite; }
-        }
-      `}</style>
-
+    <div className="pt-[64px] md:pt-[80px] pb-16 md:pb-24 min-h-screen select-none relative bg-parchment text-[#252525]">
       {/* ── STICKY CATEGORY NAV ── */}
-      <nav className="fixed top-[64px] md:top-[80px] left-0 right-0 z-30 bg-[#0A0F0D]/95 backdrop-blur-md border-b-2 border-[#F3D06B]/20 py-2 md:py-4 shadow-2xl">
-        <div className="absolute top-full left-2 md:left-8 w-12 md:w-20 z-0 origin-top opacity-90 pointer-events-none hidden md:block">
-          <Lottie animationData={hangingPotAnimation} loop={true} />
-        </div>
-        <div className="absolute top-full right-2 md:right-8 w-12 md:w-20 z-0 origin-top opacity-90 pointer-events-none hidden md:block">
-          <Lottie animationData={hangingPotAnimation} loop={true} />
-        </div>
+      <nav className="fixed top-[64px] md:top-[80px] left-0 right-0 z-30 bg-[#F3EAD9]/95 backdrop-blur-md border-b border-[#4A0808]/12 py-2.5 md:py-3.5 shadow-[0_6px_20px_rgba(74,8,8,0.06)]">
         <div className="container px-4 relative z-10 mask-fade-edges">
-          <div ref={scrollContainerRef} className="flex flex-row gap-2 md:gap-3 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-1 md:pb-2">
+          <div ref={scrollContainerRef} className="flex flex-row gap-2 md:gap-2.5 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-0.5">
             {menuData.map((cat) => (
               <button
                 key={cat.id}
                 data-id={cat.id}
                 onClick={() => handleCategoryClick(cat.id)}
-                className={`px-3 py-2 md:px-6 md:py-3 rounded-full text-[11px] md:text-[13px] font-black uppercase transition-all flex-shrink-0 snap-start flex items-center gap-1.5 md:gap-3 border-2 ${
+                className={`px-3.5 py-2 md:px-5 md:py-2.5 rounded-full text-[11px] md:text-xs font-bold uppercase tracking-wider transition-all flex-shrink-0 snap-start flex items-center gap-1.5 md:gap-2 border ${
                   activeCategory === cat.id
-                    ? "bg-[#F3D06B] text-black border-[#F3D06B] shadow-[0_0_15px_rgba(243,208,107,0.4)] scale-105"
-                    : "bg-[#FDF5E6]/5 text-[#FDF5E6]/60 border-transparent hover:bg-[#FDF5E6]/10 hover:text-[#FDF5E6]"
+                    ? "bg-[#9A0500] text-white border-[#9A0500] shadow-[0_6px_16px_rgba(154,5,0,0.28)]"
+                    : "bg-[#FAF5EB] text-[#252525]/75 border-[#4A0808]/12 hover:border-[#9A0500] hover:text-[#9A0500]"
                 }`}
               >
-                <span className="text-base md:text-xl">{cat.emoji}</span>
+                <span className="text-sm md:text-base">{cat.emoji}</span>
                 <span>{cat.category}</span>
               </button>
             ))}
@@ -510,63 +456,131 @@ export default function MenuPageClient() {
       </nav>
 
       {/* ── MENU HEADER ── */}
-      <div className="pt-24 md:pt-40 pb-6 md:pb-10 text-center relative z-10">
-        <h1 className="text-3xl md:text-7xl font-display font-black text-[#FDF5E6] uppercase tracking-tighter">Bagheera Menu</h1>
+      <div className="pt-24 md:pt-36 pb-4 md:pb-8 text-center relative z-10 container">
+        <p className="font-serif italic text-xl md:text-2xl text-[#4A0808]/80 mb-2">
+          Pet pooja &amp; chilled pours
+        </p>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-[#252525] tracking-[-0.025em]">
+          Kya Khaoge Aaj?
+        </h1>
+        <p className="text-[#252525]/70 text-sm md:text-base mt-3 max-w-md mx-auto">
+          From crispy starters and loaded platters to shakes &amp; mocktails — sab kuch fresh aur full-on flavourful.
+        </p>
       </div>
 
-      <div className="container relative mt-12 z-10">
-        <main className="w-full">
-          <div className="space-y-16 md:space-y-32">
-            {menuData.map((cat) => (
+      {/* Signature Wavy Dark Burgundy Real Food Strip */}
+      <div className="mt-6 md:mt-10">
+        <BurgundyWaveSection>
+          <div className="container max-w-6xl">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+              <div>
+                <span className="inline-block -rotate-2 bg-white text-[#9A0500] font-bold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+                  Real Kitchen Shots
+                </span>
+                <h2 className="font-display text-2xl sm:text-4xl font-bold text-white tracking-[-0.02em]">
+                  Straight From The Table.
+                </h2>
+              </div>
+              <p className="text-xs uppercase tracking-[0.18em] text-[#F3EAD9]/70">
+                No stock photos • 100% Bagheera
+              </p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+              {[
+                { img: pizzaRealImg, name: "Paneer Tikka Pizza" },
+                { img: crispyMacroImg, name: "Crispy Chilli Starter" },
+                { img: malaiPlatterImg, name: "Malai Platter" },
+                { img: platterComboImg, name: "Starter Combo" },
+              ].map((dish) => (
+                <div
+                  key={dish.name}
+                  className="relative h-44 sm:h-52 rounded-2xl overflow-hidden border border-white/15 group"
+                >
+                  <Image
+                    src={dish.img}
+                    alt={dish.name}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
+                    <p className="font-display text-xs sm:text-sm font-bold text-white">
+                      {dish.name}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </BurgundyWaveSection>
+      </div>
+
+      <div className="relative mt-8 md:mt-12 z-10">
+        <main className="w-full space-y-12 md:space-y-16">
+          {menuData.map((cat, catIdx) => {
+            const isBurgundy = catIdx % 3 === 2;
+            const innerContent = (
               <div
-                key={cat.id}
                 id={cat.id}
                 ref={(el) => { sectionRefs.current[cat.id] = el; }}
-                className="space-y-12 scroll-mt-[200px]"
+                className="container space-y-5 md:space-y-7 scroll-mt-[180px]"
               >
-                <div className="flex items-center gap-4 md:gap-6 border-l-4 border-[#F3D06B] pl-4 md:pl-6">
-                  <span className="text-3xl md:text-5xl">{cat.emoji}</span>
-                  <h2 className="text-2xl md:text-5xl font-display font-black uppercase text-[#FDF5E6] tracking-tight">{cat.category}</h2>
+                <div className={`flex items-center gap-3 md:gap-4 border-l-4 pl-4 md:pl-5 ${isBurgundy ? "border-[#C9A24B]" : "border-[#9A0500]"}`}>
+                  <span className="text-2xl md:text-3xl">{cat.emoji}</span>
+                  <h2 className={`text-2xl md:text-4xl font-display font-bold tracking-[-0.02em] ${isBurgundy ? "text-white" : "text-[#252525]"}`}>{cat.category}</h2>
                 </div>
 
                 {cat.sections && cat.sections.map((section, sIdx) => (
-                  <div key={sIdx} className="bg-[#0D1C15]/80 p-4 md:p-14 rounded-2xl md:rounded-[3.5rem] border border-[#FDF5E6]/10 shadow-2xl backdrop-blur-sm relative">
-                    <div className="revolving-panther hidden md:block">
-                      <Lottie animationData={catAnimation} loop={true} />
-                    </div>
-
+                  <div
+                    key={sIdx}
+                    className={`p-5 md:p-10 rounded-2xl md:rounded-3xl border relative ${
+                      isBurgundy
+                        ? "bg-[#380606] border-[#F3EAD9]/15 shadow-[0_14px_36px_rgba(0,0,0,0.28)]"
+                        : "bg-[#FAF5EB] border-[#4A0808]/12 shadow-[0_12px_32px_rgba(74,8,8,0.06)]"
+                    }`}
+                  >
                     {section.title && (
-                      <h3 className={`text-[10px] md:text-[11px] font-black uppercase mb-6 md:mb-10 flex items-center gap-3 ${
-                        section.title.toLowerCase().includes("non-veg") ? "text-red-400" :
-                        section.title.toLowerCase().includes("veg") ? "text-green-400" : "text-[#F3D06B]"
+                      <h3 className={`text-[11px] font-bold uppercase tracking-widest mb-6 flex items-center gap-2.5 ${
+                        isBurgundy
+                          ? "text-[#C9A24B]"
+                          : section.title.toLowerCase().includes("non-veg")
+                          ? "text-[#9A0500]"
+                          : section.title.toLowerCase().includes("veg")
+                          ? "text-emerald-700"
+                          : "text-[#4A0808]"
                       }`}>
-                        <div className={`w-2 h-2 rounded-full animate-pulse ${
-                          section.title.toLowerCase().includes("non-veg") ? "bg-red-400" :
-                          section.title.toLowerCase().includes("veg") ? "bg-green-400" : "bg-[#F3D06B]"
+                        <span className={`w-2.5 h-2.5 rounded-full ${
+                          isBurgundy
+                            ? "bg-[#C9A24B]"
+                            : section.title.toLowerCase().includes("non-veg")
+                            ? "bg-[#9A0500]"
+                            : section.title.toLowerCase().includes("veg")
+                            ? "bg-emerald-600"
+                            : "bg-[#4A0808]"
                         }`} /> {section.title} Selection
                       </h3>
                     )}
 
                     {cat.columns && cat.columns.length > 0 ? (
                       <div className="w-full">
-                        <div className="flex justify-between border-b-2 border-[#F3D06B]/50 pb-3 md:pb-4 mb-4 md:mb-6">
-                          <div className="flex-[2] font-black text-[#F3D06B] tracking-wider text-sm md:text-base uppercase">Item</div>
+                        <div className={`flex justify-between border-b pb-3 mb-4 ${isBurgundy ? "border-[#F3EAD9]/20" : "border-[#4A0808]/20"}`}>
+                          <div className={`flex-[2] font-bold tracking-wider text-xs md:text-sm uppercase ${isBurgundy ? "text-[#F3EAD9]" : "text-[#252525]"}`}>Item</div>
                           <div className="flex-[3] flex justify-end gap-2 md:gap-8">
                             {cat.columns.map((col, i) => (
-                              <div key={i} className="w-14 md:w-24 text-right font-black text-[#F3D06B] tracking-wider text-[10px] md:text-sm uppercase">{col}</div>
+                              <div key={i} className={`w-14 md:w-24 text-right font-bold tracking-wider text-[11px] md:text-sm uppercase ${isBurgundy ? "text-[#C9A24B]" : "text-[#9A0500]"}`}>{col}</div>
                             ))}
                           </div>
                         </div>
-                        <div className="flex flex-col gap-4 md:gap-6">
+                        <div className="flex flex-col gap-3.5 md:gap-4">
                           {section.items.map((item, i) => (
-                            <div key={i} className="flex justify-between items-center border-b border-[#FDF5E6]/10 pb-3 md:pb-4 text-[#FDF5E6] group hover:border-[#F3D06B]/30 transition-colors">
+                            <div key={i} className={`flex justify-between items-center border-b pb-3 md:pb-4 group transition-colors ${isBurgundy ? "border-[#F3EAD9]/12 text-white hover:border-[#C9A24B]/50" : "border-[#4A0808]/10 text-[#252525] hover:border-[#9A0500]/40"}`}>
                               <div className="flex-[2] pr-2 md:pr-4">
-                                <h4 className="font-bold text-xs md:text-lg group-hover:text-[#F3D06B] transition-colors">{item.name}</h4>
-                                {item.desc && <p className="text-[10px] md:text-xs text-[#FDF5E6]/50 italic mt-1 font-light leading-relaxed">{item.desc}</p>}
+                                <h4 className={`font-bold text-xs md:text-base transition-colors ${isBurgundy ? "text-white group-hover:text-[#C9A24B]" : "text-[#252525] group-hover:text-[#9A0500]"}`}>{item.name}</h4>
+                                {item.desc && <p className={`text-[11px] md:text-xs mt-1 leading-relaxed ${isBurgundy ? "text-[#F3EAD9]/70" : "text-[#252525]/60"}`}>{item.desc}</p>}
                               </div>
                               <div className="flex-[3] flex justify-end gap-1 md:gap-8">
                                 {item.prices?.map((price, pi) => (
-                                  <div key={pi} className="w-14 md:w-24 text-right font-black text-[#F3D06B] text-xs md:text-lg tabular-nums">
+                                  <div key={pi} className={`w-14 md:w-24 text-right font-bold text-xs md:text-base tabular-nums ${isBurgundy ? "text-[#C9A24B]" : "text-[#4A0808]"}`}>
                                     {price === "-" ? "-" : (typeof price === "number" ? `₹${price}` : price)}
                                   </div>
                                 ))}
@@ -576,14 +590,18 @@ export default function MenuPageClient() {
                         </div>
                       </div>
                     ) : (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 md:gap-y-10">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 md:gap-y-7">
                         {section.items.map((item, i) => (
-                          <div key={i} className="flex justify-between border-b border-[#FDF5E6]/10 pb-4 md:pb-6 text-[#FDF5E6] group transition-colors hover:border-[#F3D06B]/30 relative z-10">
-                            <div className="flex-[3] pr-6">
-                              <h4 className="font-bold text-xs md:text-lg group-hover:text-[#F3D06B] transition-colors">{item.name}</h4>
-                              {item.desc && <p className="text-[10px] md:text-xs text-[#FDF5E6]/50 italic mt-2 font-light leading-relaxed">{item.desc}</p>}
+                          <div key={i} className={`flex justify-between items-start border-b pb-4 group transition-colors ${isBurgundy ? "border-[#F3EAD9]/12 text-white hover:border-[#C9A24B]/50" : "border-[#4A0808]/10 text-[#252525] hover:border-[#9A0500]/40"}`}>
+                            <div className="flex-[3] pr-4">
+                              <h4 className={`font-bold text-xs md:text-base transition-colors ${isBurgundy ? "text-white group-hover:text-[#C9A24B]" : "text-[#252525] group-hover:text-[#9A0500]"}`}>{item.name}</h4>
+                              {item.desc && <p className={`text-[11px] md:text-xs mt-1.5 leading-relaxed ${isBurgundy ? "text-[#F3EAD9]/70" : "text-[#252525]/60"}`}>{item.desc}</p>}
                             </div>
-                            <span className="font-black text-[#F3D06B] text-xs md:text-lg tabular-nums flex-shrink-0 flex-[1] text-right">
+                            <span className={`font-bold px-2.5 py-1 rounded-lg text-xs md:text-sm tabular-nums flex-shrink-0 border ${
+                              isBurgundy
+                                ? "text-white bg-[#4A0808] border-[#C9A24B]/40"
+                                : "text-[#4A0808] bg-[#F3EAD9] border-[#4A0808]/15"
+                            }`}>
                               {item.price === "MRP" ? "MRP" : `₹${item.price}`}
                             </span>
                           </div>
@@ -593,8 +611,16 @@ export default function MenuPageClient() {
                   </div>
                 ))}
               </div>
-            ))}
-          </div>
+            );
+
+            return isBurgundy ? (
+              <BurgundyWaveSection key={cat.id} className="py-10 md:py-14">
+                {innerContent}
+              </BurgundyWaveSection>
+            ) : (
+              <div key={cat.id}>{innerContent}</div>
+            );
+          })}
         </main>
       </div>
     </div>

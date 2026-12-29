@@ -18,7 +18,6 @@ import {
   ChevronRight,
 } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
-import grassImg from "@/assets/grass.png";
 import type { BlogPost } from "@/types/blog";
 import { BUSINESS_CONFIG } from "@/config/business";
 
@@ -44,44 +43,33 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
     }
   };
 
-  const shareText = `${post.title} — Stories from Bagheera Cafe & Lounge`;
+  const shareText = `${post.title} — Stories from Bagheera Delhi`;
   const shareUrl =
     typeof window !== "undefined"
       ? window.location.href
       : `https://${BUSINESS_CONFIG.domain}/blog/${post.slug}`;
 
   return (
-    <div className="relative pt-20 md:pt-28 pb-16 md:pb-24 bg-[#0A0F0D] text-[#FDF5E6] min-h-screen">
-      {/* ── Reading Progress Bar (Fixed beneath top navbar) ── */}
+    <div className="relative pt-24 md:pt-32 pb-16 md:pb-24 bg-parchment text-[#252525] min-h-screen">
+      {/* Reading Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-[#F3D06B] origin-left z-50 shadow-[0_0_12px_#F3D06B]"
+        className="fixed top-0 left-0 right-0 h-1 bg-[#9A0500] origin-left z-50"
         style={{ scaleX }}
-      />
-
-      {/* 🌿 Background Texture */}
-      <div
-        className="fixed inset-0 z-0 pointer-events-none opacity-[0.15]"
-        style={{
-          backgroundImage: `url(${grassImg.src})`,
-          backgroundRepeat: "repeat",
-          backgroundSize: "300px",
-          filter: "sepia(100%) hue-rotate(45deg) saturate(250%) brightness(70%)",
-        }}
       />
 
       <div className="container relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
         {/* ── BREADCRUMBS ── */}
         <div className="mb-6 md:mb-8">
-          <nav className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#FDF5E6]/50">
-            <Link href="/" className="hover:text-[#F3D06B] transition-colors">
+          <nav className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#252525]/55">
+            <Link href="/" className="hover:text-[#9A0500] transition-colors">
               Home
             </Link>
-            <ChevronRight size={12} className="text-[#F3D06B]/50" />
-            <Link href="/blog" className="hover:text-[#F3D06B] transition-colors">
+            <ChevronRight size={12} className="text-[#9A0500]" />
+            <Link href="/blog" className="hover:text-[#9A0500] transition-colors">
               Blog
             </Link>
-            <ChevronRight size={12} className="text-[#F3D06B]/50" />
-            <span className="text-[#F3D06B] truncate max-w-[200px] sm:max-w-xs md:max-w-md">
+            <ChevronRight size={12} className="text-[#9A0500]" />
+            <span className="text-[#252525] font-semibold truncate max-w-[200px] sm:max-w-xs md:max-w-md">
               {post.title}
             </span>
           </nav>
@@ -91,45 +79,44 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         <ScrollReveal>
           <header className="mb-8 md:mb-12">
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="bg-[#F3D06B] text-black text-[10px] font-black px-3.5 py-1 rounded-full uppercase tracking-wider shadow-md">
+              <span className="bg-[#9A0500] text-white text-[10px] font-bold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
                 {post.category}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-[#FDF5E6]/60 bg-[#0D1C15] px-3 py-1 rounded-full border border-[#FDF5E6]/10">
-                <Clock size={13} className="text-[#F3D06B]" />
+              <span className="inline-flex items-center gap-1.5 text-xs text-[#252525]/75 bg-[#FAF5EB] px-3 py-1 rounded-full border border-[#4A0808]/12">
+                <Clock size={13} className="text-[#9A0500]" />
                 {post.readTime}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-[#FDF5E6]/60 bg-[#0D1C15] px-3 py-1 rounded-full border border-[#FDF5E6]/10">
-                <Calendar size={13} className="text-[#F3D06B]" />
+              <span className="inline-flex items-center gap-1.5 text-xs text-[#252525]/75 bg-[#FAF5EB] px-3 py-1 rounded-full border border-[#4A0808]/12">
+                <Calendar size={13} className="text-[#9A0500]" />
                 {post.date}
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-[#FDF5E6] tracking-tight leading-[1.15] mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-[#252525] tracking-[-0.025em] leading-[1.1] mb-4">
               {post.title}
             </h1>
 
-            <p className="text-[#FDF5E6]/75 text-base sm:text-lg md:text-xl font-light italic leading-relaxed mb-6">
+            <p className="text-[#4A0808]/85 text-base sm:text-lg md:text-xl font-serif italic leading-relaxed mb-6">
               {post.subtitle}
             </p>
 
             {/* Author & Share Bar */}
-            <div className="pt-6 border-t border-[#FDF5E6]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="pt-6 border-t border-[#4A0808]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full bg-[#F3D06B]/20 border border-[#F3D06B]/40 flex items-center justify-center font-bold text-[#F3D06B] text-sm">
+                <div className="w-11 h-11 rounded-full bg-[#4A0808] flex items-center justify-center font-bold text-[#F3EAD9] text-sm">
                   {post.author.name
                     .split(" ")
                     .map((n) => n[0])
                     .join("")}
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-[#FDF5E6]">{post.author.name}</h4>
-                  <p className="text-xs text-[#FDF5E6]/50">{post.author.role}</p>
+                  <h4 className="text-sm font-bold text-[#252525]">{post.author.name}</h4>
+                  <p className="text-xs text-[#252525]/60">{post.author.role}</p>
                 </div>
               </div>
 
-              {/* Share buttons */}
               <div className="flex items-center gap-2">
-                <span className="text-xs uppercase tracking-wider text-[#FDF5E6]/40 mr-1 hidden sm:inline">
+                <span className="text-xs uppercase tracking-wider text-[#252525]/50 mr-1 hidden sm:inline">
                   Share:
                 </span>
                 <a
@@ -139,7 +126,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Share on WhatsApp"
-                  className="w-9 h-9 rounded-full bg-[#0D1C15] border border-[#FDF5E6]/15 hover:border-[#25D366] text-[#FDF5E6]/80 hover:text-[#25D366] flex items-center justify-center transition-colors text-xs font-bold"
+                  className="w-9 h-9 rounded-full bg-[#FAF5EB] border border-[#4A0808]/15 hover:border-[#9A0500] hover:bg-[#9A0500] text-[#252525] hover:text-white flex items-center justify-center transition-colors text-xs font-bold"
                 >
                   WA
                 </a>
@@ -150,19 +137,19 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Share on X"
-                  className="w-9 h-9 rounded-full bg-[#0D1C15] border border-[#FDF5E6]/15 hover:border-[#F3D06B] text-[#FDF5E6]/80 hover:text-[#F3D06B] flex items-center justify-center transition-colors text-xs font-bold"
+                  className="w-9 h-9 rounded-full bg-[#FAF5EB] border border-[#4A0808]/15 hover:border-[#9A0500] hover:bg-[#9A0500] text-[#252525] hover:text-white flex items-center justify-center transition-colors text-xs font-bold"
                 >
                   𝕏
                 </a>
                 <button
                   onClick={handleCopyLink}
                   aria-label="Copy article link"
-                  className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[#0D1C15] border border-[#FDF5E6]/15 hover:border-[#F3D06B] text-xs text-[#FDF5E6]/80 hover:text-[#F3D06B] transition-colors"
+                  className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[#FAF5EB] border border-[#4A0808]/15 hover:border-[#9A0500] text-xs text-[#252525] hover:text-[#9A0500] transition-colors"
                 >
                   {copied ? (
                     <>
-                      <Check size={14} className="text-[#F3D06B]" />
-                      <span className="text-[#F3D06B] font-semibold">Copied!</span>
+                      <Check size={14} className="text-[#9A0500]" />
+                      <span className="text-[#9A0500] font-semibold">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -179,7 +166,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         {/* ── FEATURED HERO IMAGE ── */}
         <ScrollReveal>
           <div className="relative mb-10 md:mb-14">
-            <div className="relative w-full h-72 sm:h-96 md:h-[480px] rounded-2xl md:rounded-tl-[3.5rem] md:rounded-br-[3.5rem] md:rounded-tr-xl md:rounded-bl-xl overflow-hidden border border-[#F3D06B]/30 shadow-[0_12px_40px_rgba(0,0,0,0.7)] bg-[#0D1C15]">
+            <div className="relative w-full h-72 sm:h-96 md:h-[480px] rounded-3xl overflow-hidden border border-[#4A0808]/15 shadow-[0_20px_50px_rgba(74,8,8,0.12)] bg-[#FAF5EB]">
               <Image
                 src={post.featuredImage}
                 alt={post.featuredImageAlt}
@@ -188,10 +175,9 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 896px"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F0D]/60 via-transparent to-transparent pointer-events-none" />
             </div>
             {post.featuredImageAlt && (
-              <p className="text-xs text-[#FDF5E6]/50 italic mt-3 text-center px-4">
+              <p className="text-xs text-[#252525]/55 italic mt-3 text-center px-4">
                 {post.featuredImageAlt}
               </p>
             )}
@@ -199,14 +185,14 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         </ScrollReveal>
 
         {/* ── ARTICLE BODY CONTENT ── */}
-        <article className="prose prose-invert max-w-none mb-16 md:mb-20">
+        <article className="max-w-none mb-16 md:mb-20">
           {post.sections.map((section, idx) => {
             switch (section.type) {
               case "paragraph":
                 return (
                   <p
                     key={idx}
-                    className="text-[#FDF5E6]/85 text-base sm:text-lg leading-relaxed md:leading-loose mb-6 font-light"
+                    className="text-[#252525]/85 text-base sm:text-lg leading-relaxed md:leading-loose mb-6"
                   >
                     {section.text}
                   </p>
@@ -215,11 +201,11 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
               case "heading2":
                 return (
                   <div key={idx} className="mt-12 mb-6">
-                    <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-[#FDF5E6] tracking-tight flex items-center gap-3">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#F3D06B] shrink-0" />
+                    <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-[#252525] tracking-[-0.02em] flex items-center gap-3">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#9A0500] shrink-0" />
                       {section.text}
                     </h2>
-                    <div className="w-16 h-[2px] bg-[#F3D06B]/40 mt-2" />
+                    <div className="w-16 h-[2px] bg-[#9A0500]/50 mt-2" />
                   </div>
                 );
 
@@ -227,7 +213,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 return (
                   <h3
                     key={idx}
-                    className="font-display text-xl sm:text-2xl font-bold text-[#F3D06B] tracking-wide mt-8 mb-4"
+                    className="font-display text-xl sm:text-2xl font-bold text-[#4A0808] tracking-tight mt-8 mb-4"
                   >
                     {section.text}
                   </h3>
@@ -237,14 +223,14 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 return (
                   <blockquote
                     key={idx}
-                    className="relative my-8 md:my-10 p-6 sm:p-8 rounded-r-2xl bg-gradient-to-r from-[#0D1C15] to-[#0A0F0D] border-l-4 border-[#F3D06B] shadow-xl"
+                    className="relative my-8 md:my-10 p-6 sm:p-8 rounded-r-2xl bg-[#FAF5EB] border-l-4 border-[#9A0500] shadow-md"
                   >
-                    <Quote className="text-[#F3D06B]/30 absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 -scale-x-100" />
-                    <p className="font-display text-lg sm:text-xl md:text-2xl text-[#FDF5E6] italic leading-relaxed mb-3 relative z-10">
+                    <Quote className="text-[#9A0500]/20 absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 -scale-x-100" />
+                    <p className="font-serif text-xl sm:text-2xl md:text-3xl text-[#4A0808] italic leading-relaxed mb-3 relative z-10">
                       &ldquo;{section.text}&rdquo;
                     </p>
                     {section.author && (
-                      <cite className="block text-xs uppercase tracking-widest font-bold text-[#F3D06B] not-italic relative z-10">
+                      <cite className="block text-xs uppercase tracking-widest font-bold text-[#252525]/70 not-italic relative z-10">
                         — {section.author}
                       </cite>
                     )}
@@ -255,17 +241,17 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 if (!section.image) return null;
                 return (
                   <figure key={idx} className="my-10 md:my-12">
-                    <div className="relative w-full h-64 sm:h-80 md:h-[420px] rounded-2xl md:rounded-tl-[3rem] md:rounded-br-[3rem] md:rounded-tr-xl md:rounded-bl-xl overflow-hidden border border-[#F3D06B]/25 bg-[#0D1C15] shadow-2xl group">
+                    <div className="relative w-full h-64 sm:h-80 md:h-[420px] rounded-3xl overflow-hidden border border-[#4A0808]/15 bg-[#FAF5EB] shadow-xl group">
                       <Image
                         src={section.image}
                         alt={section.alt || post.title}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                         sizes="(max-width: 1024px) 100vw, 896px"
                       />
                     </div>
                     {section.caption && (
-                      <figcaption className="text-xs text-[#FDF5E6]/60 italic mt-3 text-center px-4">
+                      <figcaption className="text-xs text-[#252525]/60 italic mt-3 text-center px-4">
                         {section.caption}
                       </figcaption>
                     )}
@@ -276,19 +262,19 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 return (
                   <aside
                     key={idx}
-                    className="my-8 md:my-10 p-6 sm:p-8 rounded-2xl md:rounded-tl-[2.5rem] md:rounded-br-[2.5rem] md:rounded-tr-lg md:rounded-bl-lg bg-[#0D1C15] border border-[#F3D06B]/40 shadow-xl relative overflow-hidden"
+                    className="my-8 md:my-10 p-6 sm:p-8 rounded-2xl bg-[#FAF5EB] border border-[#9A0500]/30 shadow-md"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-[#F3D06B]/15 flex items-center justify-center shrink-0 mt-0.5 text-[#F3D06B]">
-                        <Sparkles size={20} />
+                      <div className="w-10 h-10 rounded-xl bg-[#9A0500] flex items-center justify-center shrink-0 mt-0.5 text-white">
+                        <Sparkles size={18} />
                       </div>
                       <div>
                         {section.calloutTitle && (
-                          <h4 className="font-display font-bold text-[#F3D06B] text-base sm:text-lg mb-2 uppercase tracking-wide">
+                          <h4 className="font-display font-bold text-[#252525] text-base sm:text-lg mb-2 uppercase tracking-wide">
                             {section.calloutTitle}
                           </h4>
                         )}
-                        <p className="text-sm sm:text-base text-[#FDF5E6]/85 leading-relaxed">
+                        <p className="text-sm sm:text-base text-[#252525]/80 leading-relaxed">
                           {section.text}
                         </p>
                       </div>
@@ -302,9 +288,9 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                     {section.items?.map((item, itemIdx) => (
                       <li
                         key={itemIdx}
-                        className="flex items-start gap-3 text-[#FDF5E6]/80 text-base leading-relaxed"
+                        className="flex items-start gap-3 text-[#252525]/85 text-base leading-relaxed"
                       >
-                        <span className="w-2 h-2 rounded-full bg-[#F3D06B] shrink-0 mt-2.5" />
+                        <span className="w-2 h-2 rounded-full bg-[#9A0500] shrink-0 mt-2.5" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -318,17 +304,17 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         </article>
 
         {/* ── FOOTER SHARE & BACK LINK ── */}
-        <div className="py-8 border-y border-[#FDF5E6]/10 flex flex-col sm:flex-row items-center justify-between gap-6 mb-16">
+        <div className="py-8 border-y border-[#4A0808]/15 flex flex-col sm:flex-row items-center justify-between gap-6 mb-16">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#F3D06B] uppercase tracking-wider hover:text-[#FDF5E6] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#252525] uppercase tracking-wider hover:text-[#9A0500] transition-colors"
           >
             <ArrowLeft size={16} />
             <span>Back to All Stories</span>
           </Link>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs uppercase tracking-wider text-[#FDF5E6]/50 font-medium">
+            <span className="text-xs uppercase tracking-wider text-[#252525]/55 font-medium">
               Share Article:
             </span>
             <a
@@ -337,7 +323,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full bg-[#0D1C15] border border-[#FDF5E6]/15 hover:border-[#25D366] text-xs font-bold text-[#FDF5E6] hover:text-[#25D366] transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full bg-[#FAF5EB] border border-[#4A0808]/15 hover:border-[#9A0500] hover:bg-[#9A0500] hover:text-white text-xs font-bold text-[#252525] transition-colors"
             >
               WhatsApp
             </a>
@@ -347,7 +333,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
               )}&url=${encodeURIComponent(shareUrl)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full bg-[#0D1C15] border border-[#FDF5E6]/15 hover:border-[#F3D06B] text-xs font-bold text-[#FDF5E6] hover:text-[#F3D06B] transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full bg-[#FAF5EB] border border-[#4A0808]/15 hover:border-[#9A0500] hover:bg-[#9A0500] hover:text-white text-xs font-bold text-[#252525] transition-colors"
             >
               Post on 𝕏
             </a>
@@ -358,11 +344,11 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         {relatedPosts.length > 0 && (
           <section className="mb-16 md:mb-20">
             <div className="text-center mb-10">
-              <span className="text-[#F3D06B] text-xs font-black uppercase tracking-widest">
-                Keep Exploring
-              </span>
-              <h3 className="text-2xl md:text-3xl font-display font-bold text-[#FDF5E6] mt-2">
-                More Stories From The Jungle
+              <p className="font-serif italic text-xl text-[#4A0808]/80 mb-1">
+                Keep reading
+              </p>
+              <h3 className="text-2xl md:text-3xl font-display font-bold text-[#252525] tracking-[-0.02em]">
+                More Hudson Lane Stories
               </h3>
             </div>
 
@@ -370,32 +356,32 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
               {relatedPosts.map((rel) => (
                 <article
                   key={rel.slug}
-                  className="group flex flex-col justify-between overflow-hidden bg-[#0D1C15] border border-[#F3D06B]/20 hover:border-[#F3D06B]/60 rounded-xl md:rounded-tl-[2.5rem] md:rounded-br-[2.5rem] md:rounded-tr-lg md:rounded-bl-lg transition-all duration-300 hover:shadow-[0_8px_30px_rgba(243,208,107,0.15)]"
+                  className="group flex flex-col justify-between overflow-hidden bg-[#FAF5EB] border border-[#4A0808]/12 hover:border-[#9A0500] rounded-2xl transition-all duration-300 shadow-sm"
                 >
                   <Link href={`/blog/${rel.slug}`} className="block relative h-48 overflow-hidden">
                     <Image
                       src={rel.featuredImage}
                       alt={rel.featuredImageAlt}
                       fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                     <div className="absolute top-3 left-3">
-                      <span className="bg-[#F3D06B] text-black text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                      <span className="bg-[#9A0500] text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                         {rel.category}
                       </span>
                     </div>
                   </Link>
                   <div className="p-5 flex flex-col flex-1 justify-between">
                     <div>
-                      <h4 className="font-display font-bold text-base md:text-lg text-[#FDF5E6] group-hover:text-[#F3D06B] transition-colors line-clamp-2 mb-2">
+                      <h4 className="font-display font-bold text-base md:text-lg text-[#252525] group-hover:text-[#9A0500] transition-colors line-clamp-2 mb-2">
                         {rel.title}
                       </h4>
-                      <p className="text-xs text-[#FDF5E6]/60 line-clamp-2 mb-4">{rel.excerpt}</p>
+                      <p className="text-xs text-[#252525]/65 line-clamp-2 mb-4">{rel.excerpt}</p>
                     </div>
                     <Link
                       href={`/blog/${rel.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F3D06B] uppercase tracking-wider group-hover:translate-x-1 transition-transform"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#252525] uppercase tracking-wider group-hover:text-[#9A0500]"
                     >
                       <span>Read Story</span>
                       <ArrowRight size={12} />
@@ -407,27 +393,26 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
           </section>
         )}
 
-        {/* ── SIGNATURE "HUNGRY FOR THE WILD?" CTA ── */}
-        <section className="relative py-12 md:py-16 px-6 md:px-12 rounded-2xl md:rounded-tl-[3.5rem] md:rounded-br-[3.5rem] md:rounded-tr-xl md:rounded-bl-xl bg-[#0D1C15]/90 border border-[#F3D06B]/30 overflow-hidden text-center backdrop-blur-sm shadow-2xl">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#F3D06B]/5 rounded-full blur-3xl pointer-events-none" />
+        {/* ── BOTTOM CTA ── */}
+        <section className="relative py-12 md:py-16 px-6 md:px-12 rounded-3xl bg-[#4A0808] overflow-hidden text-center shadow-[0_20px_50px_rgba(74,8,8,0.2)]">
           <ScrollReveal>
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-display font-bold text-[#FDF5E6] mb-3 md:mb-4 uppercase tracking-tight">
-              Hungry for the Wild?
+            <h2 className="text-2xl md:text-4xl font-display font-bold text-white mb-3 tracking-[-0.02em]">
+              Plan Ban Raha Hai? Table Book Karo
             </h2>
-            <p className="text-[#FDF5E6]/60 mb-8 max-w-lg mx-auto text-sm md:text-base leading-relaxed">
-              Visit us in Hudson Lane or book your table now for an unforgettable dining & lounge experience.
+            <p className="text-[#F3EAD9]/80 mb-8 max-w-lg mx-auto text-sm md:text-base leading-relaxed">
+              Visit us on Hudson Lane or book your table now for great food, loud vibes, and late-night scenes.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
               <a
                 href={`tel:${BUSINESS_CONFIG.contact.phone}`}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F3D06B] text-black px-8 py-3.5 md:px-10 md:py-4 font-bold text-sm md:text-base hover:scale-105 transition-transform shadow-[0_0_20px_rgba(243,208,107,0.25)] uppercase tracking-wider"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F3EAD9] text-[#4A0808] px-8 py-3.5 font-bold text-sm hover:bg-[#9A0500] hover:text-white transition-colors uppercase tracking-wider"
               >
                 <Phone size={16} />
                 <span>Call for Reservations</span>
               </a>
               <Link
                 href="/menu"
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#FDF5E6]/20 text-[#FDF5E6] px-8 py-3.5 md:px-10 md:py-4 font-bold text-sm md:text-base hover:bg-[#FDF5E6]/5 transition-colors uppercase tracking-wider"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F3EAD9]/35 text-white px-8 py-3.5 font-bold text-sm hover:bg-white/10 transition-colors uppercase tracking-wider"
               >
                 <Utensils size={16} />
                 <span>Explore The Menu</span>

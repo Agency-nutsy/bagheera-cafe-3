@@ -1,12 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import LottieLib from "lottie-react";
-import hangingPotAnimation from "@/assets/hanging_pot.json";
-import grassImg from "@/assets/grass.png";
-import catAnimation from "@/assets/cat.json";
-
-const Lottie = (LottieLib as any).default ?? LottieLib;
+import { MessageCircle } from "lucide-react";
+import BurgundyWaveSection from "@/components/BurgundyWaveSection";
+import ReelCard from "@/components/ReelCard";
+import { BUSINESS_CONFIG } from "@/config/business";
 
 type SheeshaItem = {
   name: string;
@@ -235,80 +233,26 @@ export default function SheeshaPageClient() {
   };
 
   return (
-    <div
-      className="pt-[64px] md:pt-[80px] pb-12 md:pb-20 min-h-screen select-none relative bg-[#0A0F0D]"
-      style={{ backgroundImage: "radial-gradient(circle at 50% 40%, #0D1C15 0%, #0A0F0D 100%)" }}
-    >
-      {/* 🌿 GRASS BACKGROUND */}
-      <div
-        className="fixed inset-0 z-0 pointer-events-none opacity-[0.15]"
-        style={{
-          backgroundImage: `url(${grassImg.src})`,
-          backgroundRepeat: "repeat",
-          backgroundSize: "300px",
-          filter: "sepia(100%) hue-rotate(45deg) saturate(250%) brightness(70%)",
-        }}
-      />
-
-      <style>{`
-        @keyframes pantherRunMobile {
-          0%      { top: -35px; left: -35px; transform: rotate(0deg); }
-          19.9%   { top: -35px; left: calc(100% - 35px); transform: rotate(0deg); }
-          20%     { top: -35px; left: calc(100% - 35px); transform: rotate(90deg); }
-          49.9%   { top: calc(100% - 35px); left: calc(100% - 35px); transform: rotate(90deg); }
-          50%     { top: calc(100% - 35px); left: calc(100% - 35px); transform: rotate(180deg); }
-          69.9%   { top: calc(100% - 35px); left: -35px; transform: rotate(180deg); }
-          70%     { top: calc(100% - 35px); left: -35px; transform: rotate(270deg); }
-          99.9%   { top: -35px; left: -35px; transform: rotate(270deg); }
-          100%    { top: -35px; left: -35px; transform: rotate(0deg); }
-        }
-        @keyframes pantherRunDesktop {
-          0%      { top: -35px; left: -35px; transform: rotate(0deg); }
-          34.9%   { top: -35px; left: calc(100% - 35px); transform: rotate(0deg); }
-          35%     { top: -35px; left: calc(100% - 35px); transform: rotate(90deg); }
-          49.9%   { top: calc(100% - 35px); left: calc(100% - 35px); transform: rotate(90deg); }
-          50%     { top: calc(100% - 35px); left: calc(100% - 35px); transform: rotate(180deg); }
-          84.9%   { top: calc(100% - 35px); left: -35px; transform: rotate(180deg); }
-          85%     { top: calc(100% - 35px); left: -35px; transform: rotate(270deg); }
-          99.9%   { top: -35px; left: -35px; transform: rotate(270deg); }
-          100%    { top: -35px; left: -35px; transform: rotate(0deg); }
-        }
-        .revolving-panther {
-          position: absolute; z-index: 30; pointer-events: none;
-          width: 70px; height: 70px;
-          animation: pantherRunMobile 30s linear infinite;
-          filter: drop-shadow(0 0 12px rgba(243,208,107,0.8)) sepia(100%) saturate(300%) hue-rotate(5deg) brightness(1.3);
-        }
-        @media (min-width: 768px) {
-          .revolving-panther { animation: pantherRunDesktop 40s linear infinite; }
-        }
-      `}</style>
-
+    <div className="pt-[64px] md:pt-[80px] pb-16 md:pb-24 min-h-screen select-none relative bg-parchment text-[#252525]">
       {/* ── STICKY CATEGORY NAV ── */}
-      <nav className="fixed top-[64px] md:top-[80px] left-0 right-0 z-30 bg-[#0A0F0D]/95 backdrop-blur-md border-b-2 border-[#F3D06B]/20 py-2 md:py-4 shadow-2xl">
-        <div className="absolute top-full left-2 md:left-8 w-12 md:w-20 z-0 origin-top opacity-90 pointer-events-none hidden md:block">
-          <Lottie animationData={hangingPotAnimation} loop={true} />
-        </div>
-        <div className="absolute top-full right-2 md:right-8 w-12 md:w-20 z-0 origin-top opacity-90 pointer-events-none hidden md:block">
-          <Lottie animationData={hangingPotAnimation} loop={true} />
-        </div>
+      <nav className="fixed top-[64px] md:top-[80px] left-0 right-0 z-30 bg-[#F3EAD9]/95 backdrop-blur-md border-b border-[#4A0808]/12 py-2.5 md:py-3.5 shadow-[0_6px_20px_rgba(74,8,8,0.06)]">
         <div className="container px-4 relative z-10 mask-fade-edges">
           <div
             ref={scrollContainerRef}
-            className="flex flex-row gap-2 md:gap-3 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-1 md:pb-2"
+            className="flex flex-row gap-2 md:gap-2.5 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-0.5"
           >
             {sheeshaData.map((cat) => (
               <button
                 key={cat.id}
                 data-id={cat.id}
                 onClick={() => handleCategoryClick(cat.id)}
-                className={`px-3 py-2 md:px-6 md:py-3 rounded-full text-[11px] md:text-[13px] font-black uppercase transition-all flex-shrink-0 snap-start flex items-center gap-1.5 md:gap-3 border-2 ${
+                className={`px-3.5 py-2 md:px-5 md:py-2.5 rounded-full text-[11px] md:text-xs font-bold uppercase tracking-wider transition-all flex-shrink-0 snap-start flex items-center gap-1.5 md:gap-2 border ${
                   activeCategory === cat.id
-                    ? "bg-[#F3D06B] text-black border-[#F3D06B] shadow-[0_0_15px_rgba(243,208,107,0.4)] scale-105"
-                    : "bg-[#FDF5E6]/5 text-[#FDF5E6]/60 border-transparent hover:bg-[#FDF5E6]/10 hover:text-[#FDF5E6]"
+                    ? "bg-[#9A0500] text-white border-[#9A0500] shadow-[0_6px_16px_rgba(154,5,0,0.28)]"
+                    : "bg-[#FAF5EB] text-[#252525]/75 border-[#4A0808]/12 hover:border-[#9A0500] hover:text-[#9A0500]"
                 }`}
               >
-                <span className="text-base md:text-xl">{cat.emoji}</span>
+                <span className="text-sm md:text-base">{cat.emoji}</span>
                 <span>{cat.category}</span>
               </button>
             ))}
@@ -317,30 +261,70 @@ export default function SheeshaPageClient() {
       </nav>
 
       {/* ── HEADER ── */}
-      <div className="pt-24 md:pt-40 pb-2 md:pb-4 text-center relative z-10">
-        <h1 className="text-3xl md:text-7xl font-display font-black text-[#FDF5E6] uppercase tracking-tighter">
+      <div className="pt-24 md:pt-36 pb-4 md:pb-8 text-center relative z-10 container">
+        <p className="font-serif italic text-xl md:text-2xl text-[#4A0808]/80 mb-2">
+          Clouds &amp; chill sessions
+        </p>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-[#252525] tracking-[-0.025em]">
           Sheesha Menu
         </h1>
-        <p className="mt-3 md:mt-4 text-[#FDF5E6]/60 text-sm md:text-base max-w-xl mx-auto px-4">
-          Choose your flavour, then pick your hookah blend and any base upgrade — pricing is per hookah, not per flavour.
+        <p className="mt-3 text-[#252525]/70 text-sm md:text-base max-w-xl mx-auto">
+          Apna flavour choose karo, blend select karo aur chill scene set karo — pricing per hookah hai, per flavour nahi.
         </p>
       </div>
 
-      <div className="container relative mt-12 z-10">
-        <main className="w-full">
-          <div className="space-y-16 md:space-y-32">
-            {sheeshaData.map((cat) => (
+      {/* Signature Wavy Dark Burgundy Fire-Sheesha Reel Section */}
+      <div className="mt-6 md:mt-10">
+        <BurgundyWaveSection>
+          <div className="container max-w-5xl">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div className="md:col-span-7">
+                <span className="inline-block -rotate-2 bg-white text-[#9A0500] font-bold text-[11px] uppercase tracking-widest px-3.5 py-1 rounded-full mb-4 shadow-md">
+                  Signature Flaming Base
+                </span>
+                <h2 className="font-display text-3xl sm:text-5xl font-bold text-white leading-[1.06] tracking-[-0.025em] mb-4">
+                  Smoke, Flames &amp; Fresh Fruit.
+                </h2>
+                <p className="text-[#F3EAD9]/80 text-sm sm:text-base leading-relaxed mb-6">
+                  From classic Double Apple to dramatic flaming fruit-base setups — tap the speaker icon to watch the vibe with music.
+                </p>
+                <a
+                  href={BUSINESS_CONFIG.contact.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-white text-[#252525] hover:bg-[#9A0500] hover:text-white px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition-all shadow-xl"
+                >
+                  <MessageCircle size={18} />
+                  Reserve a Booth
+                </a>
+              </div>
+              <div className="md:col-span-5 max-w-[290px] mx-auto w-full">
+                <ReelCard
+                  src="/videos/bagheera-sheesha.webm"
+                  tag="Fire Sheesha"
+                  title="Flaming Base Setup"
+                />
+              </div>
+            </div>
+          </div>
+        </BurgundyWaveSection>
+      </div>
+
+      <div className="relative mt-8 md:mt-12 z-10">
+        <main className="w-full space-y-12 md:space-y-16">
+          {sheeshaData.map((cat, catIdx) => {
+            const isBurgundy = catIdx % 2 === 1;
+            const innerContent = (
               <div
-                key={cat.id}
                 id={cat.id}
                 ref={(el) => {
                   sectionRefs.current[cat.id] = el;
                 }}
-                className="space-y-12 scroll-mt-[200px]"
+                className="container space-y-5 md:space-y-7 scroll-mt-[180px]"
               >
-                <div className="flex items-center gap-4 md:gap-6 border-l-4 border-[#F3D06B] pl-4 md:pl-6">
-                  <span className="text-3xl md:text-5xl">{cat.emoji}</span>
-                  <h2 className="text-2xl md:text-5xl font-display font-black uppercase text-[#FDF5E6] tracking-tight">
+                <div className={`flex items-center gap-3 md:gap-4 border-l-4 pl-4 md:pl-5 ${isBurgundy ? "border-[#C9A24B]" : "border-[#9A0500]"}`}>
+                  <span className="text-2xl md:text-3xl">{cat.emoji}</span>
+                  <h2 className={`text-2xl md:text-4xl font-display font-bold tracking-[-0.02em] ${isBurgundy ? "text-white" : "text-[#252525]"}`}>
                     {cat.category}
                   </h2>
                 </div>
@@ -349,53 +333,45 @@ export default function SheeshaPageClient() {
                   cat.sections.map((section, sIdx) => (
                     <div
                       key={sIdx}
-                      className="bg-[#0D1C15]/80 p-4 md:p-14 rounded-2xl md:rounded-[3.5rem] border border-[#FDF5E6]/10 shadow-2xl backdrop-blur-sm relative"
+                      className={`p-5 md:p-10 rounded-2xl md:rounded-3xl border relative ${
+                        isBurgundy
+                          ? "bg-[#380606] border-[#F3EAD9]/15 shadow-[0_14px_36px_rgba(0,0,0,0.28)]"
+                          : "bg-[#FAF5EB] border-[#4A0808]/12 shadow-[0_12px_32px_rgba(74,8,8,0.06)]"
+                      }`}
                     >
-                      <div className="revolving-panther hidden md:block">
-                        <Lottie animationData={catAnimation} loop={true} />
-                      </div>
-
                       {section.title && (
-                        <h3
-                          className={`text-[10px] md:text-[11px] font-black uppercase mb-6 md:mb-10 flex items-center gap-3 ${
-                            section.title.toLowerCase().includes("non-veg")
-                              ? "text-red-400"
-                              : section.title.toLowerCase().includes("veg")
-                              ? "text-green-400"
-                              : "text-[#F3D06B]"
-                          }`}
-                        >
-                          <div
-                            className={`w-2 h-2 rounded-full animate-pulse ${
-                              section.title.toLowerCase().includes("non-veg")
-                                ? "bg-red-400"
-                                : section.title.toLowerCase().includes("veg")
-                                ? "bg-green-400"
-                                : "bg-[#F3D06B]"
-                            }`}
-                          />{" "}
+                        <h3 className={`text-[11px] font-bold uppercase tracking-widest mb-6 flex items-center gap-2.5 ${isBurgundy ? "text-[#C9A24B]" : "text-[#4A0808]"}`}>
+                          <span className={`w-2.5 h-2.5 rounded-full ${isBurgundy ? "bg-[#C9A24B]" : "bg-[#9A0500]"}`} />
                           {section.title} Selection
                         </h3>
                       )}
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 md:gap-y-10">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 md:gap-y-7">
                         {section.items.map((item, i) => (
                           <div
                             key={i}
-                            className="flex justify-between border-b border-[#FDF5E6]/10 pb-4 md:pb-6 text-[#FDF5E6] group transition-colors hover:border-[#F3D06B]/30 relative z-10"
+                            className={`flex justify-between items-start border-b pb-4 group transition-colors ${
+                              isBurgundy
+                                ? "border-[#F3EAD9]/12 text-white hover:border-[#C9A24B]/50"
+                                : "border-[#4A0808]/10 text-[#252525] hover:border-[#9A0500]/40"
+                            }`}
                           >
-                            <div className="flex-[3] pr-6">
-                              <h4 className="font-bold text-xs md:text-lg group-hover:text-[#F3D06B] transition-colors">
+                            <div className="flex-[3] pr-4">
+                              <h4 className={`font-bold text-xs md:text-base transition-colors ${isBurgundy ? "text-white group-hover:text-[#C9A24B]" : "text-[#252525] group-hover:text-[#9A0500]"}`}>
                                 {item.name}
                               </h4>
                               {item.desc && (
-                                <p className="text-[10px] md:text-xs text-[#FDF5E6]/50 italic mt-2 font-light leading-relaxed">
+                                <p className={`text-[11px] md:text-xs mt-1.5 leading-relaxed ${isBurgundy ? "text-[#F3EAD9]/70" : "text-[#252525]/60"}`}>
                                   {item.desc}
                                 </p>
                               )}
                             </div>
                             {item.price !== undefined && (
-                              <span className="font-black text-[#F3D06B] text-xs md:text-lg tabular-nums flex-shrink-0 flex-[1] text-right">
+                              <span className={`font-bold px-2.5 py-1 rounded-lg text-xs md:text-sm tabular-nums flex-shrink-0 border ${
+                                isBurgundy
+                                  ? "text-white bg-[#4A0808] border-[#C9A24B]/40"
+                                  : "text-[#4A0808] bg-[#F3EAD9] border-[#4A0808]/15"
+                              }`}>
                                 ₹{item.price.toLocaleString("en-IN")}
                               </span>
                             )}
@@ -405,8 +381,16 @@ export default function SheeshaPageClient() {
                     </div>
                   ))}
               </div>
-            ))}
-          </div>
+            );
+
+            return isBurgundy ? (
+              <BurgundyWaveSection key={cat.id} className="py-10 md:py-14">
+                {innerContent}
+              </BurgundyWaveSection>
+            ) : (
+              <div key={cat.id}>{innerContent}</div>
+            );
+          })}
         </main>
       </div>
     </div>

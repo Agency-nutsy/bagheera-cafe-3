@@ -1,143 +1,100 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { PawPrint } from "lucide-react";
 import LottieLib from "lottie-react";
 import catAnimation from "@/assets/cat.json";
 
-import heroImg1 from "@/assets/hero 1.webp";
-import heroImg2 from "@/assets/hero 2.webp";
-import heroImg3 from "@/assets/hero 3.webp";
-import vibeImg1 from "@/assets/vibe 1.webp";
+import heroTrioImg from "@/assets/Glamorous Trio Party Cutout.png";
+import archedLogoImg from "@/assets/arched-logo-burgundy.png";
 
-// ✅ Safe Lottie import — handles both CJS (.default) and ESM exports
+// Safe Lottie import — handles both CJS (.default) and ESM exports
 const Lottie = (LottieLib as any).default ?? LottieLib;
 
-const heroImages = [
-  heroImg1.src,
-  heroImg2.src,
-  heroImg3.src,
-  vibeImg1.src,
-];
+const heroPreloadImages = [heroTrioImg.src, archedLogoImg.src];
 
 interface LoadingScreenProps {
   onComplete: () => void;
+  preloadHero?: boolean;
 }
 
-const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
-  const [progress, setProgress] = useState(0);
-  const [lottieReady, setLottieReady] = useState(false);
-  const lottieRef = useRef<any>(null);
+const LoadingScreen = ({ onComplete, preloadHero = true }: LoadingScreenProps) => {
+  const [position, setPosition] = useState(40);
+  const [pantherReady, setPantherReady] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
 
-    heroImages.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
+    if (preloadHero) {
+      heroPreloadImages.forEach((src) => {
+        const img = new window.Image();
+        img.src = src;
+      });
+    }
 
-    const t1 = setTimeout(() => setProgress(65), 100);
-    const t2 = setTimeout(() => setProgress(85), 1000);
-    const t3 = setTimeout(() => setProgress(100), 1700);
+    const fallbackReady = setTimeout(() => setPantherReady(true), 220);
+
+    const t1 = setTimeout(() => setPosition(47), 180);
+    const t2 = setTimeout(() => setPosition(54), 520);
+    const t3 = setTimeout(() => setPosition(60), 900);
 
     const t4 = setTimeout(() => {
       document.body.style.overflow = "unset";
       onComplete();
-    }, 2000);
+    }, 1150);
 
     return () => {
       document.body.style.overflow = "unset";
+      clearTimeout(fallbackReady);
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
       clearTimeout(t4);
     };
-  }, [onComplete]);
-
-  const left = Math.max(4, Math.min(96, progress));
+  }, [onComplete, preloadHero]);
 
   return (
     <motion.div
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center select-none"
-      style={{
-        backgroundColor: "#0A0F0D",
-        backgroundImage: "radial-gradient(circle at center, #0D1C15 0%, #0A0F0D 100%)",
-      }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      className="fixed inset-0 z-[99999] flex flex-col items-center justify-center select-none bg-parchment"
+      exit={{ y: "-100%" }}
+      transition={{ duration: 0.78, ease: [0.76, 0, 0.24, 1] }}
     >
+      {/* Center-Aligned Running Burgundy Bagheera Panther (+25% size, travels 40% → 60%) */}
       <motion.div
-        className="flex flex-col items-center"
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: pantherReady ? 1 : 0 }}
+        transition={{ duration: 0.16, ease: "easeOut" }}
+        className="relative z-10 w-full h-[120px]"
+        aria-hidden
       >
-        <PawPrint size={40} className="text-[#F3D06B]/20 mb-6" />
-        <h1 className="font-display text-4xl sm:text-6xl font-black mb-4 text-[#FDF5E6] uppercase tracking-[0.2em]">
-          Bagheera
-        </h1>
-      </motion.div>
-
-      <div className="w-64 sm:w-80 h-[80px] relative mb-2" aria-hidden>
         <div
           className="absolute bottom-0"
           style={{
-            left: `${left}%`,
+            left: `${position}%`,
             transform: "translateX(-50%)",
-            transition: "left 0.4s cubic-bezier(.2,.9,.2,1)",
+            transition: "left 0.35s cubic-bezier(.2,.9,.2,1)",
             pointerEvents: "none",
-            width: 140,
+            width: 190,
             willChange: "left, transform",
           }}
         >
+          {/* Matches #4A0808 Dark Burgundy hero text color */}
           <div
             style={{
-              filter: "brightness(0) invert(1)",
-              visibility: lottieReady ? "visible" : "hidden",
+              filter:
+                "brightness(0) saturate(100%) invert(8%) sepia(87%) saturate(4600%) hue-rotate(352deg) brightness(62%) contrast(115%)",
             }}
           >
             <Lottie
               animationData={catAnimation}
               loop={true}
-              lottieRef={lottieRef}
-              onDOMLoaded={() => {
-                if (lottieRef.current) {
-                  const totalFrames = lottieRef.current.getDuration(true);
-                  const startFrame = Math.floor(totalFrames * 0.3);
-                  lottieRef.current.goToAndPlay(startFrame, true);
-                }
-                setLottieReady(true);
-              }}
+              autoplay={true}
+              rendererSettings={{ progressiveLoad: false }}
+              onDOMLoaded={() => setPantherReady(true)}
             />
           </div>
         </div>
-      </div>
-
-      <motion.div
-        className="w-64 sm:w-80 h-1 rounded-full overflow-hidden"
-        style={{ background: "rgba(253, 245, 230, 0.1)" }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3 }}
-      >
-        <motion.div
-          className="h-full rounded-full bg-[#F3D06B] shadow-[0_0_15px_rgba(243,208,107,0.5)]"
-          initial={{ width: "0%" }}
-          animate={{ width: `${progress}%` }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        />
       </motion.div>
-
-      <motion.p
-        className="mt-8 text-[10px] font-bold tracking-[0.5em] uppercase text-[#FDF5E6]/40"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-      >
-        Lounge &amp; Cafe
-      </motion.p>
     </motion.div>
   );
 };

@@ -37,3 +37,12 @@ next-env.d.ts
 
 # graphify
 graphify-out/
+
+# Raw unimported camera & video originals (too large for GitHub)
+src/assets/*.NEF
+src/assets/DSC_*.JPG
+src/assets/*.mp4
+src/assets/12[1].png
+src/assets/Arched Bagheera Delhi Logo.png
+src/assets/hero-trio.jpg
+src/assets/hero-trio.png

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, DM_Sans } from "next/font/google";
+import { Instrument_Sans, Bodoni_Moda, Instrument_Serif, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "@/components/Navbar";
@@ -8,13 +8,28 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import ScrollToTop from "@/components/ScrollToTop";
 import AppShell from "@/components/AppShell";
 import { BUSINESS_CONFIG } from "@/config/business";
-import bagheeraLogo from "@/assets/bagheera logo.png";
+import bagheeraLogo from "@/assets/bagheera-emblem.png";
 import "./globals.css";
 
-const playfairDisplay = Playfair_Display({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-playfair",
+  weight: ["500", "600", "700"],
+  variable: "--font-instrument-sans",
+  display: "swap",
+});
+
+const bodoniModa = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: ["900"],
+  variable: "--font-poster",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -33,7 +48,7 @@ export const metadata: Metadata = {
     template: "%s | Bagheera Delhi",
   },
   description:
-    "Experience the wild side of luxury at Bagheera Delhi — North Delhi's premier jungle-themed restaurant and lounge on Hudson Lane, GTB Nagar. Signature cocktails, multicuisine menu, live DJ.",
+    "Hudson Lane's go-to hangout spot in GTB Nagar, Delhi. Bold food, crazy shakes, student-friendly vibes, and late-night party scenes.",
   keywords: [
     "Bagheera Cafe",
     "Hudson Lane",
@@ -87,7 +102,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0A0F0D",
+  themeColor: "#F3EAD9",
 };
 
 const restaurantSchema = {
@@ -132,19 +147,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${playfairDisplay.variable} ${dmSans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${instrumentSans.variable} ${bodoniModa.variable} ${instrumentSerif.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantSchema) }}
         />
       </head>
-      <body className="font-body antialiased bg-background text-foreground" suppressHydrationWarning>
+      <body className="font-body antialiased bg-[#F3EAD9] text-[#252525]" suppressHydrationWarning>
         <AppShell>
-          <div className="flex flex-col min-h-screen overflow-x-hidden relative w-full">
+          <div className="flex flex-col min-h-screen overflow-x-clip relative w-full">
             <ScrollToTop />
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 w-full max-w-full overflow-x-clip">{children}</main>
             <Footer />
             <WhatsAppButton />
           </div>

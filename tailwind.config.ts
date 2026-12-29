@@ -18,8 +18,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Playfair Display"', "serif"],
-        body: ['"DM Sans"', "sans-serif"],
+        display: ['var(--font-instrument-sans)', '"Instrument Sans"', "sans-serif"],
+        poster: ['var(--font-poster)', '"Bodoni Moda"', "serif"],
+        serif: ['var(--font-serif)', '"Instrument Serif"', "serif"],
+        body: ['var(--font-dm-sans)', '"DM Sans"', "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

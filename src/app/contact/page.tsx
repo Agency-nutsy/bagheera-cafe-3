@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Us | Bagheera Delhi",
     description:
-      "Ready to step into the jungle? Book a table, WhatsApp us, or visit us at 2529, Hudson Lane, GTB Nagar, New Delhi.",
+      "Ready to chill at Bagheera? Book a table, WhatsApp us, or visit us at 3rd Floor, 2529, Hudson Ln, Hudson Lane, GTB Nagar, New Delhi, Delhi, 110009.",
     url: `https://${BUSINESS_CONFIG.domain}/contact`,
   },
   alternates: {

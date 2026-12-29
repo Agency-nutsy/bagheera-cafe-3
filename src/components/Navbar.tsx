@@ -2,10 +2,14 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { useAppLoaded } from "@/components/AppShell";
+import QuickBookingForm from "@/components/QuickBookingForm";
+import bagheeraLogo from "@/assets/bagheera-emblem-burgundy.png";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -19,8 +23,19 @@ const navLinks = [
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const { isLoaded } = useAppLoaded();
+
+  useEffect(() => {
+    if (!bookingOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setBookingOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [bookingOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -37,56 +52,53 @@ const Navbar = () => {
 
   return (
     <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      initial={{ y: -90, opacity: 0 }}
+      animate={isLoaded ? { y: 0, opacity: 1 } : { y: -90, opacity: 0 }}
+      transition={{ duration: 0.55, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
         showSolid
-          ? "bg-[#0A0F0D]/95 backdrop-blur-md border-b border-[#FDF5E6]/10 shadow-lg"
+          ? "bg-[#F3EAD9]/95 backdrop-blur-md border-b border-[#4A0808]/12 shadow-[0_6px_24px_rgba(74,8,8,0.08)]"
           : "bg-transparent border-b border-transparent"
       }`}
     >
       <div className="container flex items-center justify-between h-16 md:h-20">
-        <Link
-          href="/"
-          className="group relative transition-all duration-300"
-        >
-          <span
-            className="text-2xl md:text-3xl font-black tracking-tighter uppercase italic"
-            style={{
-              fontFamily: "'Playfair Display', serif",
-              background: "linear-gradient(to bottom, #FDF5E6 0%, #F3D06B 50%, #D4AF37 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              filter: "drop-shadow(0 0 8px rgba(243,208,107,0.6)) drop-shadow(0 0 2px rgba(243,208,107,0.8))",
-            }}
-          >
+        {/* Stylish Editorial Brand Lockup: Burgundy Lion Emblem + Bodoni Moda BAGHEERA DELHI */}
+        <Link href="/" className="group flex items-center gap-3 relative">
+          <div className="relative w-11 h-11 md:w-12 md:h-12 shrink-0 rounded-full overflow-hidden shadow-[0_4px_14px_rgba(74,8,8,0.28)] border border-[#4A0808]/30">
+            <Image
+              src={bagheeraLogo}
+              alt="Bagheera Delhi"
+              fill
+              className="object-cover scale-[1.04]"
+              priority
+            />
+          </div>
+          <span className="font-poster font-black text-2xl md:text-[1.85rem] tracking-[0.03em] uppercase text-[#4A0808] group-hover:text-[#9A0500] transition-colors leading-none">
             Bagheera Delhi
           </span>
-          <div className="absolute -bottom-1 left-0 w-0 h-[2px] bg-[#F3D06B] transition-all duration-300 group-hover:w-full shadow-[0_0_10px_#F3D06B]" />
         </Link>
 
-        {/* Desktop Navigation */}
-        <ul className="hidden md:flex items-center gap-8">
+        {/* Desktop Navigation (Clean English) */}
+        <ul className="hidden lg:flex items-center gap-7">
           {navLinks.map((l) => {
-            const isActive = pathname === l.to || (l.to !== "/" && pathname.startsWith(l.to));
+            const isActive =
+              pathname === l.to || (l.to !== "/" && pathname.startsWith(l.to));
             return (
               <li key={l.to}>
                 <Link
                   href={l.to}
-                  style={{ fontFamily: "'Lato', sans-serif" }}
-                  className={`text-sm font-bold uppercase tracking-widest transition-colors relative py-1 ${
+                  className={`text-xs font-bold uppercase tracking-[0.16em] transition-colors relative py-1.5 ${
                     isActive
-                      ? "text-[#F3D06B]"
-                      : "text-[#FDF5E6]/70 hover:text-[#FDF5E6]"
+                      ? "text-[#252525]"
+                      : "text-[#252525]/65 hover:text-[#9A0500]"
                   }`}
                 >
                   {l.label}
                   {isActive && (
                     <motion.div
                       layoutId="nav-indicator"
-                      className="absolute -bottom-0.5 left-0 right-0 h-0.5 rounded-full bg-[#F3D06B] shadow-[0_0_10px_#F3D06B]"
-                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                      className="absolute -bottom-1 left-0 right-0 h-[2.5px] rounded-full bg-[#9A0500]"
+                      transition={{ type: "spring", stiffness: 320, damping: 30 }}
                     />
                   )}
                 </Link>
@@ -95,24 +107,20 @@ const Navbar = () => {
           })}
         </ul>
 
-        {/* Call to Action Button */}
-        <a
-          href={`tel:${BUSINESS_CONFIG.contact.phone}`}
-          style={{ fontFamily: "'Lato', sans-serif" }}
-          className={`hidden md:inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold uppercase tracking-wider transition-all duration-300 ${
-            showSolid
-              ? "bg-[#F3D06B] text-black hover:bg-[#FDF5E6] shadow-[0_0_20px_rgba(243,208,107,0.4)] scale-105"
-              : "bg-[#FDF5E6]/10 text-[#FDF5E6] border border-[#FDF5E6]/20 hover:bg-[#FDF5E6]/20"
-          }`}
+        {/* Desktop CTA */}
+        <button
+          type="button"
+          onClick={() => setBookingOpen(true)}
+          className="hidden lg:inline-flex items-center gap-2 rounded-full bg-[#9A0500] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#4A0808] transition-all duration-300 shadow-[0_6px_18px_rgba(154,5,0,0.28)]"
         >
-          <Phone size={16} />
+          <Phone size={14} />
           Book Table
-        </a>
+        </button>
 
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden p-2 transition-colors duration-300 text-[#FDF5E6]"
+          className="lg:hidden p-2 rounded-lg text-[#252525] hover:bg-[#4A0808]/10 transition-colors"
           aria-label="Toggle menu"
         >
           {open ? <X size={24} /> : <Menu size={24} />}
@@ -125,11 +133,12 @@ const Navbar = () => {
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           transition={{ duration: 0.2 }}
-          className="md:hidden border-t border-[#FDF5E6]/10 bg-[#0A0F0D] overflow-hidden shadow-2xl"
+          className="lg:hidden border-t border-[#4A0808]/12 bg-[#FAF5EB] overflow-hidden shadow-xl"
         >
-          <ul className="flex flex-col p-4 gap-2">
+          <ul className="flex flex-col p-4 gap-1.5">
             {navLinks.map((l, i) => {
-              const isActive = pathname === l.to || (l.to !== "/" && pathname.startsWith(l.to));
+              const isActive =
+                pathname === l.to || (l.to !== "/" && pathname.startsWith(l.to));
               return (
                 <motion.li
                   key={l.to}
@@ -140,11 +149,10 @@ const Navbar = () => {
                   <Link
                     href={l.to}
                     onClick={() => setOpen(false)}
-                    style={{ fontFamily: "'Lato', sans-serif" }}
-                    className={`block py-3 px-4 rounded-xl text-sm font-bold transition-colors uppercase tracking-widest ${
+                    className={`block py-3 px-4 rounded-xl text-xs font-bold transition-colors uppercase tracking-widest ${
                       isActive
-                        ? "bg-[#F3D06B] text-black shadow-[0_0_15px_rgba(243,208,107,0.3)]"
-                        : "text-[#FDF5E6]/70 hover:bg-[#FDF5E6]/10 hover:text-[#FDF5E6]"
+                        ? "bg-[#9A0500] text-white"
+                        : "text-[#252525]/80 hover:bg-[#4A0808]/8 hover:text-[#252525]"
                     }`}
                   >
                     {l.label}
@@ -157,19 +165,53 @@ const Navbar = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.15 }}
             >
-              <a
-                href={`tel:${BUSINESS_CONFIG.contact.phone}`}
-                onClick={() => setOpen(false)}
-                style={{ fontFamily: "'Lato', sans-serif" }}
-                className="flex items-center justify-center gap-2 py-4 px-4 rounded-xl bg-[#F3D06B] text-black text-sm font-black text-center mt-4 shadow-[0_0_20px_rgba(243,208,107,0.4)] uppercase tracking-widest"
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  setBookingOpen(true);
+                }}
+                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#4A0808] text-white text-xs font-bold text-center mt-3 uppercase tracking-widest hover:bg-[#9A0500] transition-colors"
               >
-                <Phone size={16} />
+                <Phone size={15} />
                 Book Your Table
-              </a>
+              </button>
             </motion.li>
           </ul>
         </motion.div>
       )}
+
+      {/* Global Quick Booking Modal */}
+      <AnimatePresence>
+        {bookingOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setBookingOpen(false)}
+            className="fixed inset-0 z-[100] bg-[#140303]/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 16 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-xl my-auto"
+            >
+              <button
+                type="button"
+                onClick={() => setBookingOpen(false)}
+                aria-label="Close booking form"
+                className="absolute -top-3 -right-3 z-20 w-9 h-9 rounded-full bg-[#FAF5EB] text-[#252525] border-2 border-[#252525] shadow-[3px_3px_0px_#252525] flex items-center justify-center hover:bg-[#9A0500] hover:text-white transition-colors"
+              >
+                <X size={16} />
+              </button>
+              <QuickBookingForm />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.nav>
   );
 };
