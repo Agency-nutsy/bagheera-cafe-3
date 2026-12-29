@@ -126,7 +126,7 @@ export default function HomePageClient() {
         aria-label="Hero showcase"
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={handleHeroMouseLeave}
-        className="relative isolate w-full max-w-full h-[calc(100svh-44px)] lg:h-[100svh] min-h-[580px] flex flex-col justify-end pt-16 md:pt-20 overflow-hidden bg-parchment"
+        className="relative isolate w-full max-w-full h-[calc(100svh-54px)] lg:h-[100svh] min-h-[560px] flex flex-col justify-end pt-16 md:pt-20 overflow-hidden bg-parchment"
       >
         {/* Parallax Confetti Layer (Far, behind logo & girls) */}
         <motion.div

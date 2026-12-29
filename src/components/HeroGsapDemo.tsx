@@ -120,25 +120,25 @@ const DESKTOP_SEGMENTS = {
   front2: buildCubicRibbon(D_F2_P0, D_F2_P1, D_F2_P2, D_F2_P3, 13.5, 2.2, true, false),
 };
 
-// ── MOBILE PORTRAIT PATHS (420 x 840) — Matches marquee-floored layout & right girl's neck ──
+// ── MOBILE PORTRAIT PATHS (420 x 840) — Smooth turn at right girl's neck, clears faces ──
 const M_B1_P0: Pt = { x: 42, y: 245 };
-const M_B1_P1: Pt = { x: 145, y: 290 };
-const M_B1_P2: Pt = { x: 360, y: 315 };
-const M_B1_P3: Pt = { x: 372, y: 455 };
+const M_B1_P1: Pt = { x: 165, y: 315 };
+const M_B1_P2: Pt = { x: 375, y: 430 };
+const M_B1_P3: Pt = { x: 365, y: 558 };
 
 const M_F1_P0: Pt = M_B1_P3;
-const M_F1_P1: Pt = continueTangent(M_B1_P2, M_B1_P3, 0.45);
-const M_F1_P2: Pt = { x: 75, y: 495 };
-const M_F1_P3: Pt = { x: 38, y: 565 };
+const M_F1_P1: Pt = continueTangent(M_B1_P2, M_B1_P3, 0.35);
+const M_F1_P2: Pt = { x: 110, y: 595 };
+const M_F1_P3: Pt = { x: 40, y: 632 };
 
 const M_B2_P0: Pt = M_F1_P3;
-const M_B2_P1: Pt = continueTangent(M_F1_P2, M_F1_P3, 0.65);
-const M_B2_P2: Pt = { x: 388, y: 585 };
-const M_B2_P3: Pt = { x: 378, y: 650 };
+const M_B2_P1: Pt = continueTangent(M_F1_P2, M_F1_P3, 0.55);
+const M_B2_P2: Pt = { x: 385, y: 650 };
+const M_B2_P3: Pt = { x: 374, y: 695 };
 
 const M_F2_P0: Pt = M_B2_P3;
-const M_F2_P1: Pt = continueTangent(M_B2_P2, M_B2_P3, 0.75);
-const M_F2_P2: Pt = { x: 275, y: 755 };
+const M_F2_P1: Pt = continueTangent(M_B2_P2, M_B2_P3, 0.65);
+const M_F2_P2: Pt = { x: 265, y: 775 };
 const M_F2_P3: Pt = { x: 210, y: 846 };
 
 const MOBILE_SEGMENTS = {
