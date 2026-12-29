@@ -14,8 +14,8 @@ import { useAppLoaded } from "@/components/AppShell";
 import { BUSINESS_CONFIG } from "@/config/business";
 
 // Optimized real DSLR food & venue photos
-import heroTrioImg from "@/assets/Glamorous Trio Party Cutout.png";
-import archedLogoImg from "@/assets/arched-logo-burgundy.png";
+import heroTrioImg from "@/assets/optimized/hero-trio.webp";
+import archedLogoImg from "@/assets/optimized/arched-logo-burgundy.webp";
 import crispyStarterImg from "@/assets/optimized/crispy-starter-macro.webp";
 import pizzaImg from "@/assets/optimized/paneer-tikka-pizza-real.webp";
 import malaiPlatterImg from "@/assets/optimized/malai-platter.webp";
