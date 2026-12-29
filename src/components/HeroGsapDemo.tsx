@@ -120,25 +120,25 @@ const DESKTOP_SEGMENTS = {
   front2: buildCubicRibbon(D_F2_P0, D_F2_P1, D_F2_P2, D_F2_P3, 13.5, 2.2, true, false),
 };
 
-// ── MOBILE PORTRAIT PATHS (420 x 840) — Clears tagline/CTA & comes from right girl's neck ──
-const M_B1_P0: Pt = { x: 42, y: 175 };
-const M_B1_P1: Pt = { x: 140, y: 235 };
-const M_B1_P2: Pt = { x: 362, y: 270 };
-const M_B1_P3: Pt = { x: 372, y: 495 };
+// ── MOBILE PORTRAIT PATHS (420 x 840) — Matches marquee-floored layout & right girl's neck ──
+const M_B1_P0: Pt = { x: 42, y: 245 };
+const M_B1_P1: Pt = { x: 145, y: 290 };
+const M_B1_P2: Pt = { x: 360, y: 315 };
+const M_B1_P3: Pt = { x: 372, y: 455 };
 
 const M_F1_P0: Pt = M_B1_P3;
 const M_F1_P1: Pt = continueTangent(M_B1_P2, M_B1_P3, 0.45);
-const M_F1_P2: Pt = { x: 75, y: 515 };
-const M_F1_P3: Pt = { x: 38, y: 590 };
+const M_F1_P2: Pt = { x: 75, y: 495 };
+const M_F1_P3: Pt = { x: 38, y: 565 };
 
 const M_B2_P0: Pt = M_F1_P3;
 const M_B2_P1: Pt = continueTangent(M_F1_P2, M_F1_P3, 0.65);
-const M_B2_P2: Pt = { x: 388, y: 605 };
-const M_B2_P3: Pt = { x: 378, y: 675 };
+const M_B2_P2: Pt = { x: 388, y: 585 };
+const M_B2_P3: Pt = { x: 378, y: 650 };
 
 const M_F2_P0: Pt = M_B2_P3;
 const M_F2_P1: Pt = continueTangent(M_B2_P2, M_B2_P3, 0.75);
-const M_F2_P2: Pt = { x: 275, y: 765 };
+const M_F2_P2: Pt = { x: 275, y: 755 };
 const M_F2_P3: Pt = { x: 210, y: 846 };
 
 const MOBILE_SEGMENTS = {
@@ -217,7 +217,7 @@ export function HeroGsapCoutureRibbon({ heroRef, isLoaded = true }: HeroGsapDemo
         scrollTrigger: {
           trigger: heroEl,
           start: "top top",
-          end: isMobile ? "+=95%" : "+=170%",
+          end: isMobile ? "+=48%" : "+=170%",
           pin: true,
           pinSpacing: true,
           scrub: isMobile ? true : 0.4,

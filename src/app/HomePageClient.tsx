@@ -126,7 +126,7 @@ export default function HomePageClient() {
         aria-label="Hero showcase"
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={handleHeroMouseLeave}
-        className="relative isolate w-full max-w-full h-[100lvh] lg:h-[100svh] min-h-[620px] flex flex-col justify-end pt-16 md:pt-20 overflow-hidden bg-parchment"
+        className="relative isolate w-full max-w-full h-[calc(100svh-44px)] lg:h-[100svh] min-h-[580px] flex flex-col justify-end pt-16 md:pt-20 overflow-hidden bg-parchment"
       >
         {/* Parallax Confetti Layer (Far, behind logo & girls) */}
         <motion.div
@@ -156,7 +156,7 @@ export default function HomePageClient() {
         {/* Centered Arched Bagheera Delhi Logo (Strictly z-[5], starts 0.3s sooner & slides 0.3s slower) */}
         <div
           data-hero-logo
-          className="absolute top-[13svh] sm:top-[17svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform"
+          className="absolute top-[25svh] sm:top-[24svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform"
         >
           <motion.div
             initial={{ opacity: 0, y: -85 }}
@@ -208,26 +208,26 @@ export default function HomePageClient() {
         {/* GSAP Final (#2 Evolved): Couture Burgundy Satin Ribbon 360° Wrap -> Marquee */}
         <HeroGsapCoutureRibbon heroRef={heroRef} isLoaded={isLoaded} />
 
-        {/* Mobile-Only Editorial Tagline + CTA (Cleanly centered above the girls, zero overlap) */}
+        {/* Mobile-Only Editorial Tagline + CTA (Cleanly tucked under navbar, zero overlap with flute/heads) */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: 0.55, delay: 0.42 }}
-          className="lg:hidden absolute top-[32svh] sm:top-[35svh] inset-x-0 z-30 flex flex-col items-center text-center px-6"
+          className="lg:hidden absolute top-[10.5svh] sm:top-[11svh] inset-x-0 z-30 flex flex-col items-center text-center px-6"
         >
-          <p className="font-display text-sm font-semibold text-[#252525] leading-snug mb-3.5 whitespace-nowrap">
+          <p className="font-display text-xs sm:text-sm font-semibold text-[#252525] leading-snug mb-2.5 whitespace-nowrap">
             Hudson Lane&apos;s go-to hangout spot.
           </p>
           <Link
             href="/menu"
-            className="inline-flex items-center gap-2 rounded-full bg-[#9A0500] hover:bg-[#252525] text-white px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-all shadow-[0_8px_22px_rgba(154,5,0,0.28)]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#9A0500] hover:bg-[#252525] text-white px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-all shadow-[0_8px_22px_rgba(154,5,0,0.28)]"
           >
             Explore Menu
-            <ArrowRight size={14} />
+            <ArrowRight size={13} />
           </Link>
         </motion.div>
 
-        {/* Centerpiece: Glamorous Trio Cutout (Grounded center, no cursor parallax, rises FIRST) */}
+        {/* Centerpiece: Glamorous Trio Cutout (Grounded on marquee floor, naturally overlaps bottom ~22% of logo) */}
         <div
           data-hero-trio
           className="absolute bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end origin-bottom will-change-transform"
@@ -236,7 +236,7 @@ export default function HomePageClient() {
             initial={{ opacity: 0, y: 110 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 110 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-[138vw] sm:w-[104vw] lg:w-[78vw] max-w-[1320px] h-[68svh] sm:h-[78svh] lg:h-[calc(100svh-96px)] shrink-0 origin-bottom scale-y-[1.3] lg:scale-y-100"
+            className="relative w-[134vw] sm:w-[104vw] lg:w-[78vw] max-w-[1320px] h-[62svh] sm:h-[72svh] lg:h-[calc(100svh-96px)] shrink-0 origin-bottom scale-y-[1.18] lg:scale-y-100"
           >
             <Image
               src={heroTrioImg}
@@ -244,7 +244,7 @@ export default function HomePageClient() {
               fill
               priority
               className="object-contain object-bottom"
-              sizes="(max-width: 768px) 138vw, 78vw"
+              sizes="(max-width: 768px) 134vw, 78vw"
             />
           </motion.div>
         </div>
