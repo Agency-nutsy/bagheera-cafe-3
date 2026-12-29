@@ -298,7 +298,7 @@ export default function HomePageClient() {
                 }
               : undefined
           }
-          className={`absolute top-[17.5svh] sm:top-[19svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform ${
+          className={`absolute bottom-[calc(33px+68vw)] sm:bottom-[calc(33px+48vw)] lg:bottom-auto lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-end lg:items-start select-none pointer-events-none will-change-transform ${
             editMode && activeLayer === "logo" ? "outline-2 outline-dashed outline-[#9A0500]" : ""
           }`}
         >
