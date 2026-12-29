@@ -153,10 +153,10 @@ export default function HomePageClient() {
             ))}
         </motion.div>
 
-        {/* Centered Arched Bagheera Delhi Logo (Bottom ~20% tucked behind girls' heads on mobile) */}
+        {/* Centered Arched Bagheera Delhi Logo (Mobile: bigger, bolder, stretched wider & taller arch) */}
         <div
           data-hero-logo
-          className="absolute top-[23.8svh] sm:top-[23.5svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform"
+          className="absolute top-[24svh] sm:top-[23svh] lg:top-[16svh] left-0 right-0 z-[5] flex justify-center items-start select-none pointer-events-none will-change-transform"
         >
           <motion.div
             initial={{ opacity: 0, y: -85 }}
@@ -166,7 +166,7 @@ export default function HomePageClient() {
           >
             <motion.div
               style={{ x: logoX, y: logoY }}
-              className="relative w-[94vw] sm:w-[98vw] lg:w-[102vw] max-w-[1580px] aspect-[3.2/1] scale-x-100 scale-y-[1.32] sm:scale-y-[1.12] lg:scale-x-[1.12] lg:scale-y-100 origin-center"
+              className="relative w-[96vw] sm:w-[98vw] lg:w-[102vw] max-w-[1580px] aspect-[3.2/1] scale-x-[1.06] scale-y-[1.6] sm:scale-y-[1.2] lg:scale-x-[1.12] lg:scale-y-100 origin-center"
             >
               <Image
                 src={archedLogoImg}
@@ -227,16 +227,16 @@ export default function HomePageClient() {
           </Link>
         </motion.div>
 
-        {/* Centerpiece: Glamorous Trio Cutout (Grounded flush on mobile marquee floor, heads cover bottom ~20% of logo) */}
+        {/* Centerpiece: Glamorous Trio Cutout (Mobile: ~7% tucked behind marquee bar, stretched taller upward) */}
         <div
           data-hero-trio
-          className="absolute bottom-[42px] lg:bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end origin-bottom will-change-transform"
+          className="absolute bottom-[4px] lg:bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end origin-bottom will-change-transform"
         >
           <motion.div
             initial={{ opacity: 0, y: 110 }}
             animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 110 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-[132vw] sm:w-[104vw] lg:w-[78vw] max-w-[1320px] h-[48svh] sm:h-[60svh] lg:h-[calc(100svh-96px)] shrink-0 origin-bottom scale-y-[1.12] lg:scale-y-100"
+            className="relative w-[132vw] sm:w-[104vw] lg:w-[78vw] max-w-[1320px] h-[50svh] sm:h-[62svh] lg:h-[calc(100svh-96px)] shrink-0 origin-bottom scale-y-[1.18] lg:scale-y-100"
           >
             <Image
               src={heroTrioImg}
